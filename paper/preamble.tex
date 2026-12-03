@@ -1,0 +1,172 @@
+% Adapted from Bitsmasher Lab / template-latex house style (paper/preamble.tex)
+% into a two-column research white paper.
+% https://orcid.org/0000-0003-4586-8500
+
+\documentclass[10pt, twocolumn, letterpaper]{article}
+
+%%% PAGE GEOMETRY %%%
+\usepackage[
+    top=0.74in,
+    bottom=0.74in,
+    left=0.70in,
+    right=0.70in,
+    columnsep=0.24in,
+    headheight=19pt,
+    headsep=11pt,
+    footskip=20pt
+]{geometry}
+\raggedbottom
+
+%%% FONTS & MICROTYPOGRAPHY %%%
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+%%% MATH, TABLES & LISTS %%%
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{balance}
+
+%%% GRAPHICS, COLORS & DIAGRAMS %%%
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric, fit, backgrounds, calc}
+
+% House color palette (from template-latex/paper/preamble.tex)
+\definecolor{lightgray}{gray}{0.6}
+\definecolor{medgray}{gray}{0.4}
+\definecolor{myblue}{HTML}{4285F4}
+\definecolor{darkblue}{HTML}{1A4D8F}
+\definecolor{mygrey}{RGB}{128,128,128}
+\definecolor{whitesmoke}{RGB}{245,245,245}
+\definecolor{accentteal}{HTML}{00897B}
+\definecolor{codegreen}{RGB}{34,120,60}
+\definecolor{codepurple}{RGB}{128,45,145}
+\definecolor{codeorange}{RGB}{180,85,15}
+
+%%% DRAFT WATERMARK (from template-latex/paper/preamble.tex) %%%
+\usepackage{draftwatermark}
+\SetWatermarkText{DRAFT}
+\SetWatermarkScale{1.0}
+\SetWatermarkLightness{0.88}
+
+%%% CODE BLOCKS & CALLOUT BOXES %%%
+\usepackage{listings}
+\usepackage[listings]{tcolorbox}
+
+\lstset{
+    basicstyle=\ttfamily\scriptsize,
+    breaklines=true,
+    breakatwhitespace=true,
+    columns=flexible,
+    keepspaces=true,
+    showstringspaces=false,
+    tabsize=2,
+    frame=none,
+    xleftmargin=0pt,
+    xrightmargin=0pt,
+    aboveskip=2pt,
+    belowskip=2pt
+}
+
+\newtcolorbox{codebox}[2][]{
+    colback=whitesmoke,
+    colframe=mygrey!75!black,
+    colbacktitle=mygrey!85!black,
+    coltitle=white,
+    title={#2},
+    fonttitle=\ttfamily\footnotesize\bfseries,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=5pt,
+    right=5pt,
+    top=4pt,
+    bottom=4pt,
+    #1
+}
+
+\newtcolorbox{findingbox}[2][]{
+    colback=myblue!5!white,
+    colframe=darkblue!80!black,
+    colbacktitle=darkblue,
+    coltitle=white,
+    title={#2},
+    fonttitle=\sffamily\footnotesize\bfseries,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=6pt,
+    right=6pt,
+    top=4pt,
+    bottom=4pt,
+    #1
+}
+
+%%% SECTION & CAPTION STYLING %%%
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{darkblue}}{\thesection.}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{black!85}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\small\bfseries\itshape\color{black!80}}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{8pt plus 2pt minus 2pt}{3pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{6pt plus 2pt minus 1pt}{2.5pt plus 1pt}
+\titlespacing*{\subsubsection}{0pt}{4pt plus 1pt minus 1pt}{2pt}
+
+\captionsetup{
+    font=footnotesize,
+    labelfont={bf,color=darkblue},
+    skip=5pt
+}
+
+%%% HEADERS AND FOOTERS (from template-latex/paper/preamble.tex) %%%
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize\color{medgray}Engineering the Machine-Readable Web}
+\rhead{\footnotesize\color{medgray}CU Denver \& Bitsmasher Lab Technical White Paper}
+\lfoot{\footnotesize\color{medgray}December 2, 2026}
+\cfoot{\footnotesize\color{medgray}\thepage}
+\rfoot{\footnotesize\color{medgray}Working Draft (v0.1)}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{lightgray}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{lightgray}\leaders\hrule height \footrulewidth\hfill}}
+
+\fancypagestyle{firstpage}{
+    \fancyhf{}
+    \lfoot{\footnotesize\color{medgray}December 2, 2026}
+    \cfoot{\footnotesize\color{medgray}\thepage}
+    \rfoot{\footnotesize\color{medgray}Working Draft (v0.1)}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0.4pt}
+    \renewcommand{\footrule}{\hbox to\headwidth{\color{lightgray}\leaders\hrule height \footrulewidth\hfill}}
+}
+
+%%% HYPERLINKS & PDF METADATA %%%
+\PassOptionsToPackage{hyphens}{url}
+\usepackage{hyperref}
+\hypersetup{
+    colorlinks=true,
+    urlcolor=blue,
+    citecolor=blue,
+    linkcolor=darkblue,
+    pdftitle={Engineering the Machine-Readable Web: Empirical Evaluation of Structured Discovery Surfaces Across Commercial AI Platforms},
+    pdfauthor={Franklin E. Diaz (ORCID: 0000-0003-4586-8500) and Nathan Wintroub, University of Colorado Denver and Bitsmasher Lab},
+    pdfsubject={University of Colorado Denver and Bitsmasher Lab Technical White Paper},
+    pdfkeywords={Machine-Readable Web, llms.txt, Agent Discovery, JSON Feed, robots.txt, SKILL.md, LLM Evaluation, Semiotic Efficiency}
+}
+
+%%% DOCUMENT METADATA MACROS %%%
+\newcommand{\papertitle}{Engineering the Machine-Readable Web: Empirical Evaluation of Structured Discovery Surfaces Across Commercial AI Platforms}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\cpath}[1]{{\small\nolinkurl{#1}}}
+\emergencystretch=1.5em
+
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=3pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=2pt, topsep=3pt, parsep=0pt}

@@ -1,7 +1,9 @@
 # Machine-Readable Content & LLM Evaluation
 
+[![ORCID](https://img.shields.io/badge/ORCID-0000--0003--4586--8500-brightgreen)](https://orcid.org/0000-0003-4586-8500)
+
 **Researcher:** Nathan Wintroub (`nathan.wintroub@ucdenver.edu`)  
-**Faculty Sponsor:** Franklin Diaz, Adjunct Faculty — Information Systems, CU Denver Business School (BUS 6204)  
+**Faculty Sponsor:** Franklin E. Diaz, Adjunct Faculty — Information Systems, CU Denver Business School (BUS 6204) — ORCID: [`0000-0003-4586-8500`](https://orcid.org/0000-0003-4586-8500)  
 **Course:** ISMG Applied AI / Information Systems (BUS 6204)  
 **Term:** Fall 2026  
 
@@ -40,7 +42,7 @@ The broader theoretical motivation stems from **pasigraphy** and **semiotic effi
 Additional reference artifacts surveyed in the discovery landscape phase:
 - Human-facing research index: https://www.bitsmasher.net/research/
 - Skills JSON feed: https://www.bitsmasher.net/research/skills/index.json
-- Agent instruction pattern (`SKILL.md`): https://www.bitsmasher.net/skills/agent-discovery/SKILL.md
+- Agent instruction pattern (`SKILL.md`): https://www.bitsmasher.net/research/skills/agent-discovery/SKILL.md
 
 ---
 
@@ -58,9 +60,11 @@ Additional reference artifacts surveyed in the discovery landscape phase:
 - **Complementary file roles:** `llms.txt` (discovery), `llms-full.txt` (consolidated content), `index.json` (structured metadata), and `robots.txt` (crawler policy) solve distinct parts of the agent discovery chain.
 - **Retrieval gates answer quality:** Platforms unable to fetch a live file fell back to generic explanations of what the format *typically* contains rather than what Bitsmasher's file actually contained.
 
-Read the full write-ups:
+Read the full write-ups, white paper draft, and presentation:
+- **[White Paper Draft PDF](paper/machine-web-whitepaper.pdf)** ([LaTeX source](paper/machine-web-whitepaper.tex) | [BibTeX](paper/mybib.bib) | [Makefile](paper/Makefile)) — *Engineering the Machine-Readable Web* (5-page two-column working draft, v0.1)
 - **[Final Report](report/final-report.md)** — Empirical comparison of Duck AI, ChatGPT, and Gemini across all 4 files
 - **[Discovery Landscape & Pattern Notes](report/discovery-landscape-notes.md)** — Phase 1 survey of `llms.txt`, `agents.txt`, HERALD, Evil Martians `llms-visibility`, and June
+- **[Slide Deck PDF](slides/ai-machine-readability.pdf)** ([LaTeX source](slides/ai-machine-readability.tex) | [Live Demo Script](slides/SCRIPT.md)) — *Engineering the Machine-Readable Web* (7-slide Beamer presentation)
 
 ---
 
@@ -69,11 +73,23 @@ Read the full write-ups:
 ```text
 machine-web/
 ├── README.md                                  # Project overview, methodology, and findings summary
+├── SKILL.md                                   # Agent discovery & machine readability skill specification
+├── .gitignore                                 # Ignores LaTeX build artifacts and OS noise
+├── paper/
+│   ├── machine-web-whitepaper.tex             # Two-column white paper LaTeX source (template-latex house style)
+│   ├── preamble.tex                           # House style preamble (DRAFT watermark, fancyhdr, TikZ, tcolorbox)
+│   ├── mybib.bib                              # BibTeX references
+│   ├── Makefile                               # pdflatex + bibtex build targets (make, make check-log, make clean-aux)
+│   └── machine-web-whitepaper.pdf             # Compiled 5-page white paper PDF (Working Draft v0.1)
 ├── report/
 │   ├── final-report.md                        # Markdown export of the Dec 2026 final honors report
 │   └── discovery-landscape-notes.md           # Markdown export of the Oct 2026 discovery pattern survey
-├── assets/
-│   └── images/                                # Figures extracted from the discovery landscape document
+├── slides/
+│   ├── ai-machine-readability.tex             # Beamer LaTeX source (7 slides)
+│   ├── ai-machine-readability.pdf             # Compiled slide deck PDF
+│   ├── SCRIPT.md                              # 3-step live autonomous site discovery demo script
+│   └── compile.sh                             # Portable two-pass pdflatex build script
+├── images/                                    # Figures extracted from the discovery landscape document
 ├── submissions/
 │   ├── 2026-10-23-discovery-landscape-v2.docx # Original Phase 1 Word submission
 │   └── 2026-12-02-final-report.docx           # Original final report Word submission

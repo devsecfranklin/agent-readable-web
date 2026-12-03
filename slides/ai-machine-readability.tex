@@ -1,0 +1,201 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{tikz}
+
+% ========================================================
+% PALEO LIGHT — WHITE BACKGROUND + PALO ALTO ACCENTS
+% ========================================================
+\definecolor{paleoBg}{HTML}{FFFFFF}          % White Canvas
+\definecolor{paleoCard}{HTML}{F9FAFB}        % Light Surface
+\definecolor{paleoBorder}{HTML}{E5E7EB}      % Subtle Border
+\definecolor{paleoText}{HTML}{111827}        % Primary Text (near-black)
+\definecolor{paleoMuted}{HTML}{6B7280}       % Muted / Meta text
+\definecolor{panOrange}{HTML}{FA582D}         % Signature Orange
+\definecolor{panCyan}{HTML}{00C389}           % Accent Green
+\definecolor{panDark}{HTML}{0F141C}           % Dark brand element
+
+% Brand colors + trademark-safe macro
+\definecolor{brandOrange}{HTML}{FA582D}
+\definecolor{brandDark}{HTML}{0F141C}
+\newcommand{\brandName}{\textbf{\textcolor{brandOrange}{palo}\textcolor{brandDark}{alto}}\textsuperscript{\tiny TM}}
+
+% Global Theme Settings
+\setbeamercolor{background canvas}{bg=paleoBg}
+\setbeamercolor{normal text}{fg=paleoText}
+\setbeamercolor{title}{fg=panOrange}
+\setbeamercolor{subtitle}{fg=paleoMuted}
+\setbeamercolor{frametitle}{fg=panOrange,bg=paleoBg}
+\setbeamercolor{item}{fg=panOrange}
+\setbeamercolor{subitem}{fg=panCyan}
+\setbeamercolor{block title}{bg=paleoCard,fg=panOrange}
+\setbeamercolor{block body}{bg=paleoCard,fg=paleoText}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{
+  \vspace{0.6cm}
+  \noindent\textbf{\insertframetitle}
+  \par\vspace{0.1cm}
+  \noindent\textcolor{panOrange}{\rule{\textwidth}{0.6pt}}
+}
+
+% Code Listing Style
+\lstset{
+  basicstyle=\ttfamily\footnotesize\color{paleoText},
+  backgroundcolor=\color{paleoCard},
+  frame=single,
+  rulecolor=\color{paleoBorder},
+  keywordstyle=\color{panOrange}\bfseries,
+  commentstyle=\color{paleoMuted},
+  stringstyle=\color{panCyan},
+  breaklines=true,
+  showstringspaces=false
+}
+
+\title{\textbf{Engineering the Machine-Readable Web}}
+\subtitle{Autonomous Agent Discovery, Ingestion Economics, and Deterministic Parity}
+\author{Franklin Diaz}
+\institute{Bitsmasher Lab \quad $\cdot$ \quad University of Colorado Denver}
+\date{2026}
+
+\begin{document}
+
+% --------------------------------------------------------
+% SLIDE 1: TITLE SLIDE
+% --------------------------------------------------------
+\begin{frame}[plain]
+  \vfill
+  \centering
+  {\Huge \textbf{\textcolor{panOrange}{Engineering the Machine-Readable Web}}}\vspace{0.3cm}
+  {\Large \textbf{\textcolor{panOrange}{Autonomous Agent Discovery \& Ingestion Economics}}}\vspace{0.8cm}
+  {\normalsize \textcolor{paleoText}{Franklin Diaz}}\vspace{0.1cm}
+  {\footnotesize \textcolor{paleoMuted}{Bitsmasher Lab \quad $\cdot$ \quad University of Colorado Denver}}\vspace{0.2cm}
+  {\scriptsize \texttt{\url{https://www.bitsmasher.net/research/}}}
+  \vfill
+\end{frame}
+
+% --------------------------------------------------------
+% SLIDE 2: COMPLIANCE & DISCLOSURES
+% --------------------------------------------------------
+\begin{frame}{Disclosures \& Institutional Affiliations}
+  \begin{itemize}
+    \setlength\itemsep{1.2em}
+    \item \textbf{Funding \& Support:} A portion of the speaker's research funding and lab infrastructure support is provided by Palo Alto Networks.
+    \item \textbf{Views Expressed:} The perspectives, architectures, and technical workflows presented are solely those of the speaker. They do not necessarily reflect the official positions or policies of Palo Alto Networks, the University of Colorado Denver, or any past/current affiliates.
+    \item \textbf{Notice:} This presentation is delivered for informational and educational purposes. Technical patterns, scripts, and endpoints are provided ``as-is'' without warranty.
+  \end{itemize}
+\end{frame}
+
+% --------------------------------------------------------
+% SLIDE 3: THE PROBLEM
+% --------------------------------------------------------
+\begin{frame}{The Agent Tax: Visual Presentation vs.\ Semantic Meaning}
+  \begin{quote}
+    \textit{Every time an LLM visits a traditional website, it downloads megabytes of CSS, JavaScript, and navigation chrome to read three paragraphs of content. That is not broken --- it is just built for the wrong audience.}
+  \end{quote}
+  \vspace{0.4cm}
+  \begin{columns}[T]
+    \column{0.48\textwidth}
+      \begin{block}{\textbf{Human Experience}}
+        \begin{itemize}
+          \item Visual hierarchy, layouts, animations.
+          \item 400KB+ DOM trees, JS bundles.
+          \item Interactive menus and layout CSS.
+        \end{itemize}
+      \end{block}
+    \column{0.48\textwidth}
+      \begin{block}{\textbf{Synthetic Agent Experience}}
+        \begin{itemize}
+          \item 80\%+ of prompt tokens wasted on boilerplate.
+          \item Context window saturation and latency spikes.
+          \item High vulnerability to prompt injection via noisy DOM.
+        \end{itemize}
+      \end{block}
+  \end{columns}
+\end{frame}
+
+% --------------------------------------------------------
+% SLIDE 4: DISCOVERY PROTOCOL TRIAD
+% --------------------------------------------------------
+\begin{frame}{The Machine Discovery Protocol Triad}
+  We publish native programmatic discovery surfaces alongside human HTML:
+  \vspace{0.3cm}
+  \begin{itemize}
+    \setlength\itemsep{0.9em}
+    \item \textbf{\texttt{/.well-known/agent.json}} (Agent Capabilities): \textbf{2,201 B} \texttt{application/json}. Machine-parseable agent manifests exposing tools, RPC hooks, and feed endpoints.
+    \item \textbf{\texttt{/llms.txt}} (Zero-Shot Orientation): \textbf{~6.4 KB} \texttt{text/plain}. Flat structured Markdown specifying project architecture, key routes, and boundary rules.
+    \item \textbf{\texttt{/research/index.json}} (JSON Feed v1.1): RFC-compliant feed cataloging telemetry, metadata, and attachment links.
+  \end{itemize}
+  \vspace{0.3cm}
+  \textcolor{panCyan}{\textbf{Result:}} Context window token efficiency improves by \textbf{80--90\%} when agents consume programmatic surfaces instead of full HTML payloads.
+\end{frame}
+
+% --------------------------------------------------------
+% SLIDE 5: LIVE DEMO ARCHITECTURE
+% --------------------------------------------------------
+\begin{frame}[fragile]{Live Demo Architecture}
+  The bitsmasher lab environment is running live in production right now:
+  \vspace{0.3cm}
+\begin{lstlisting}[language=bash]
+# 1. agent.json -- agent capability manifest
+curl -sI https://www.bitsmasher.net/.well-known/agent.json
+
+# 2. llms.txt -- zero-shot orientation doc
+curl -sI https://www.bitsmasher.net/llms.txt
+
+# 3. index.json -- JSON Feed v1.1 discovery
+curl -sI https://www.bitsmasher.net/research/index.json
+
+# 4. SKILL.md -- verified deep retrieval endpoint
+curl -sI https://www.bitsmasher.net/research/skills/agent-discovery/SKILL.md
+\end{lstlisting}
+  \vspace{0.2cm}
+  \centering
+  \textcolor{paleoMuted}{All four endpoints are live. Point your agents directly at bitsmasher.net.}
+\end{frame}
+
+% --------------------------------------------------------
+% SLIDE 6: EMPIRICAL EVALUATION FINDINGS
+% --------------------------------------------------------
+\begin{frame}{Empirical Findings: Multi-Platform Evaluation}
+  \small Fall 2026 CU Denver Honors study (Nathan Wintroub): \textbf{Duck AI}, \textbf{ChatGPT}, and \textbf{Gemini} tested across 4 live discovery files (\texttt{llms.txt}, \texttt{llms-full.txt}, \texttt{index.json}, \texttt{robots.txt}; 24 prompts).
+  \vspace{0.25cm}
+  \begin{itemize}
+    \setlength\itemsep{0.6em}
+    \item \textbf{Retrieval Gates Accuracy:} Platforms unable to fetch a live file fell back to generic format explanations instead of verified site contents.
+    \item \textbf{Detail $\neq$ Verified Fact:} Gemini gave the deepest technical framing (RAG, token efficiency) but occasionally extrapolated beyond verified evidence; Duck AI was terse yet most cautious about unverified claims.
+    \item \textbf{Balanced Evidence:} ChatGPT cited concrete \texttt{bitsmasher.net} projects and \texttt{robots.txt} rules most consistently across runs.
+    \item \textbf{Complementary Roles:} Discovery (\texttt{llms.txt}), corpus (\texttt{llms-full.txt}), structured feed (\texttt{index.json}), and crawler rules (\texttt{robots.txt}) each solve distinct links in the agent discovery chain.
+  \end{itemize}
+\end{frame}
+
+% --------------------------------------------------------
+% SLIDE 7: ENTERPRISE ROI \& SUMMARY
+% --------------------------------------------------------
+\begin{frame}{Enterprise ROI \& Summary}
+  \small
+  \begin{block}{\textbf{The Parity Gate}}
+    Machine-readability fails when feeds diverge from HTML. Our pipeline strictly asserts:\par
+    \vspace{0.1cm}
+    \centering{\texttt{\textbf{Disk Files == index.json == DOM Cards == RSS Feed}}}
+  \end{block}
+  \vspace{0.15cm}
+  \begin{block}{\textbf{The No-Git Law}}
+    \begin{itemize}
+      \setlength\itemsep{0.2em}
+      \item Autonomous agents are strictly restricted to local scratchpads (\texttt{group:fs}).
+      \item Automated agents can lint, compile, and test, but are \textbf{forbidden} from executing \texttt{git commit} or \texttt{git push}.
+      \item Human-in-the-loop review provides the immutable trust barrier before production deployment.
+    \end{itemize}
+  \end{block}
+  \vspace{0.15cm}
+  \centering
+  {\textcolor{panOrange}{\textbf{\brandName}}} \quad $\cdot$ \quad {\textcolor{paleoMuted}{Bitsmasher Lab $\cdot$ University of Colorado Denver}}
+\end{frame}
+
+\end{document}

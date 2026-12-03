@@ -1,0 +1,281 @@
+% !TeX root = machine-web-whitepaper.tex
+% !TeX program = pdflatex
+% https://orcid.org/0000-0003-4586-8500
+\input{preamble}
+
+\begin{document}
+
+%%% FULL-WIDTH TITLE BANNER & ABSTRACT %%%
+\twocolumn[{
+\begin{@twocolumnfalse}
+    \begin{center}
+        {\normalsize\scshape\color{darkblue} University of Colorado Denver \& Bitsmasher Lab Technical White Paper}\\[6pt]
+        {\LARGE\bfseries \papertitle\par}\vspace{9pt}
+        {\normalsize\bfseries Franklin E. Diaz\textsuperscript{1,2} \,and\, Nathan Wintroub\textsuperscript{1}}\\[4pt]
+        {\small \textsuperscript{1}Business School, Information Systems, University of Colorado Denver (Office: BUS 6204) \quad $\cdot$ \quad \textsuperscript{2}Bitsmasher Lab}\\[2pt]
+        {\footnotesize\color{medgray} Faculty Sponsor: \href{mailto:franklin.diaz@ucdenver.edu}{franklin.diaz@ucdenver.edu} \,|\, \href{mailto:franklin@bitsmasher.net}{franklin@bitsmasher.net} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0000-0003-4586-8500}{0000-0003-4586-8500}}\\[2pt]
+        {\footnotesize\color{medgray} Researcher: \href{mailto:nathan.wintroub@ucdenver.edu}{nathan.wintroub@ucdenver.edu} \quad $\cdot$ \quad Date: December 2, 2026 \quad $\cdot$ \quad Status: Working Draft (v0.1) \quad $\cdot$ \quad \href{https://github.com/n0ctilucent/machine-web}{github.com/n0ctilucent/machine-web}}
+    \end{center}
+    \vspace{4pt}
+    \noindent\color{darkblue}\rule{\linewidth}{0.8pt}\color{black}
+    \vspace{4pt}
+    \begin{quote}
+        \small
+        \noindent\textbf{\color{darkblue}Abstract---}As commercial large language models (LLMs) and autonomous agents increasingly mediate how users discover and synthesize technical documentation, traditional human-first websites impose a severe \emph{agent tax}: models must parse hundreds of kilobytes of layout HTML, CSS, and client-side scripts to extract a handful of domain facts. This white paper examines the architecture and empirical performance of web-native machine discovery surfaces deployed on a live technical research site (\cpath{www.bitsmasher.net}), including \code{/.well-known/agent.json} ($2{,}201\,\text{B}$), \code{/llms.txt} ($6{,}394\,\text{B}$), \code{/llms-full.txt}, \code{/research/index.json} (JSON Feed~v1.1), \code{/research/skills/agent-discovery/SKILL.md} ($1{,}707\,\text{B}$), and \code{/robots.txt}. Drawing on a Fall~2026 empirical evaluation comparing three commercial AI platforms---Duck~AI, ChatGPT, and Gemini---across four live discovery files ($24$ standardized prompts), we analyze how retrieval capability, format semantics, and epistemic calibration interact in practice. Our results establish five operational takeaways: (1)~identical prompts yield sharply divergent depth across platforms; (2)~technical verbosity does not guarantee verified accuracy, with Gemini offering the richest architectural framing while occasionally extrapolating beyond verified file contents and Duck~AI remaining most cautious about unverified claims; (3)~ChatGPT delivered the strongest balance of verified site-specific evidence and clarity; (4)~live retrieval capability fundamentally gates answer quality, separating site-specific reporting from generic format explanations; and (5)~discovery manifests, consolidated corpora, structured feeds, and crawler policies fulfill distinct, complementary roles. We conclude with an enterprise blueprint combining single-source generation, parity gating, semantic HTML hygiene, and verifiable agent instructions.
+        \par\vspace{4pt}
+        \noindent\textbf{\color{darkblue}Keywords:} Machine-Readable Web, \texttt{llms.txt}, Agent Discovery, JSON Feed, \texttt{robots.txt}, \texttt{SKILL.md}, LLM Evaluation, Semiotic Efficiency.
+    \end{quote}
+    \vspace{2pt}
+    \noindent\color{lightgray}\rule{\linewidth}{0.5pt}\color{black}
+    \vspace{8pt}
+\end{@twocolumnfalse}
+}]
+\thispagestyle{firstpage}
+
+%%% SECTION 1 %%%
+\section{Executive Summary \& Motivation}
+
+Enterprise web properties were architected for human visual consumption: responsive grids, navigation chrome, embedded analytics, and JavaScript bundles routinely produce $400\,\text{KB}+$ DOM trees to deliver a few paragraphs of substantive prose. When an autonomous agent or commercial LLM interface visits such pages, $80\%$ or more of its context budget can be wasted parsing presentation boilerplate rather than domain facts. We refer to this overhead as the \emph{agent tax}.
+
+The broader theoretical motivation for this work draws on \emph{pasigraphy} and \emph{semiotic efficiency}---the design of compact, unambiguous symbolic representations that transmit structured intent between humans and machines with lower friction than prose-embedded HTML. Rather than replacing human-facing web pages, a machine-readable web publishes lightweight, deterministic discovery surfaces alongside standard HTML so agents can orient themselves, locate authoritative feeds, and retrieve verifiable procedures in a single step.
+
+Yet publishing discovery files raises an empirical question that architectural specifications alone cannot answer: \emph{how do real-world, consumer-facing AI platforms actually ingest, interpret, and verify these files today?} This paper combines:
+\begin{enumerate}
+    \item A landscape synthesis of emerging web-native agent discovery conventions;
+    \item A reference implementation and governance architecture deployed in production on Bitsmasher Lab (\cpath{www.bitsmasher.net}); and
+    \item A Fall~2026 empirical evaluation ($24$ standardized probes across Duck~AI, ChatGPT, and Gemini) examining four live discovery files (\code{llms.txt}, \code{llms-full.txt}, \code{index.json}, and \code{robots.txt}).
+\end{enumerate}
+
+%%% SECTION 2 %%%
+\section{Discovery Ecosystem \& Related Standards}
+
+Recent community proposals and production engineering efforts converge around separating \emph{content discovery}, \emph{capability discovery}, \emph{repeatable workflows}, and \emph{crawler governance}. Table-stakes web conventions interact with newer agent-native specifications across six active threads:
+
+\begin{itemize}
+    \item \textbf{Curated LLM Catalogs (\code{/llms.txt}):} Proposed by Howard~\cite{howard2024llmstxt}, \code{llms.txt} provides a concise root-level Markdown guide with an H1 title, summary blockquote, prioritized links, and pointers to clean Markdown mirrors (often paired with an aggregate \code{llms-full.txt} corpus). Importantly, \code{llms.txt} is a community convention rather than a formal IETF standard; agents are not guaranteed to fetch it automatically.
+    \item \textbf{Structured Syndication (JSON Feed~v1.1):} JSON Feed~\cite{jsonfeed11} exposes chronological items, titles, canonical URLs, tags, and summaries as \code{application/feed+json}, enabling deterministic parsing without HTML scraping.
+    \item \textbf{Crawler Policy (RFC~9309 \code{robots.txt}):} Standardized in RFC~9309~\cite{rfc9309}, \code{robots.txt} communicates crawl-allowance directives and sitemap pointers. It is an advisory coordination contract, not an access-control or security boundary.
+    \item \textbf{Capability Discovery (\code{agents.txt} \& \code{agent.json}):} Efforts such as \code{agents.txt}~\cite{agentstxt} distinguish between describing \emph{what content a site holds} and declaring \emph{what operational interfaces or protocols it supports} (such as MCP endpoints, Nostr relays, or skill catalogs).
+    \item \textbf{Reusable Agent Procedures (\code{SKILL.md}):} The Agent Skills specification~\cite{agentskills_spec} packages repeatable task workflows into compact Markdown files with structured frontmatter and progressive disclosure of reference material.
+    \item \textbf{Unified Generation \& Verifiable Chains:} Projects such as HERALD~\cite{herald} generate \code{robots.txt}, \code{sitemap.xml}, \code{llms.txt}, and \code{agents.txt} from one configuration to prevent drift, while June~\cite{june_llmstxt} links indexes, clean page mirrors, and cryptographic verification digests so agents can validate downloaded instructions.
+\end{itemize}
+
+Crucially, production telemetry tempers naive optimism about standalone Markdown files. Evil Martians' \code{llms-visibility} analysis~\cite{evilmartians_llms_visibility} found that a large share of automated LLM traffic (notably consumer browsing agents) still fetches rendered HTML rather than requesting \code{/llms.txt} or \code{.md} alternates by default. Similarly, Google's \code{web.dev} guidance~\cite{google_webdev_agents} emphasizes semantic HTML, accessible names and roles, and stable DOM landmarks for agents navigating through accessibility trees. Meanwhile, Chrome's Modern Web Guidance~v1~\cite{walton2026mwg} addresses the complementary \emph{upstream} problem---guiding code-generation agents to produce modern web code---whereas \code{llms.txt} and structured feeds target \emph{downstream} content comprehension. Enterprises therefore require a layered strategy: clean semantic HTML for universal compatibility paired with structured discovery manifests for high-efficiency agentic ingestion.
+
+%%% SECTION 3 %%%
+\section{Testbed Architecture: \texttt{bitsmasher.net}}
+
+All experiments were conducted against \cpath{www.bitsmasher.net}, a live technical research archive spanning infrastructure operations, network security, cryptography, autonomous agent protocols, and CU~Denver coursework.
+
+\subsection{The Machine Discovery Protocol Triad}
+
+Rather than relying on a single file format, Bitsmasher publishes a layered discovery surface alongside its human HTML site (Figure~\ref{fig:architecture} and Table~\ref{tab:inventory}):
+
+\begin{figure*}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    box/.style={rectangle, draw=darkblue!80!black, fill=myblue!6!white, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.82cm, inner sep=5pt},
+    htmlbox/.style={rectangle, draw=mygrey!80!black, fill=whitesmoke, rounded corners=2pt, align=center, font=\scriptsize, minimum height=0.82cm, inner sep=5pt},
+    agentbox/.style={rectangle, draw=accentteal!90!black, fill=accentteal!8!white, rounded corners=2pt, align=center, font=\scriptsize, minimum height=1.15cm, inner sep=5pt},
+    gatebox/.style={rectangle, draw=codeorange!90!black, fill=codeorange!8!white, rounded corners=2pt, align=center, font=\scriptsize, minimum height=1.15cm, inner sep=5pt},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, darkblue!75!black},
+    darr/.style={-{Stealth[length=2.2mm]}, thick, dashed, mygrey!85!black}
+]
+    % Middle column: Discovery surfaces stacked cleanly with explicit gaps
+    \node[box, text width=4.6cm] (agentjson) {\textbf{\texttt{/.well-known/agent.json}}\\Capabilities \& Mesh ($2{,}201\,\text{B}$)};
+    \node[box, below=0.28cm of agentjson, text width=4.6cm] (llmstxt) {\textbf{\texttt{/llms.txt} \& \texttt{/llms-full.txt}}\\Orientation ($6.4\,\text{KB}$) \& Full Corpus};
+    \node[box, below=0.28cm of llmstxt, text width=4.6cm] (indexjson) {\textbf{\texttt{/research/index.json} \& \texttt{SKILL.md}}\\JSON Feed~v1.1 \& Runbooks ($1.7\,\text{KB}$)};
+    \node[htmlbox, below=0.28cm of indexjson, text width=4.6cm] (robotshtml) {\textbf{\texttt{/robots.txt} \& Semantic HTML}\\Crawler Policy \& Human Surface};
+
+    % Left column: Single Source of Truth centered vertically
+    \coordinate (midleft) at ($(agentjson.west)!0.5!(robotshtml.west)$);
+    \node[gatebox, left=1.05cm of midleft, text width=3.3cm] (ssot) {\textbf{Single Source of Truth}\\Static Repo + Parity Gate\\(\texttt{Disk == JSON == DOM == RSS})};
+
+    % Right column: Live vs No-Retrieval consumers with clean vertical gap
+    \coordinate (midright) at ($(agentjson.east)!0.5!(robotshtml.east)$);
+    \node[agentbox, right=1.15cm of midright, yshift=0.95cm, text width=4.0cm] (live) {\textbf{Live-Retrieval Platforms}\\Fetch live endpoints $\rightarrow$\\Verified site-specific synthesis};
+    \node[htmlbox, minimum height=1.15cm, right=1.15cm of midright, yshift=-0.95cm, text width=4.0cm] (nolive) {\textbf{No-Retrieval / Blocked Platforms}\\Fallback to format priors $\rightarrow$\\Generic or extrapolated claims};
+
+    % Left -> Middle arrows
+    \draw[arr] (ssot.east) -- ++(0.45,0) |- (agentjson.west);
+    \draw[arr] (ssot.east) -- ++(0.45,0) |- (llmstxt.west);
+    \draw[arr] (ssot.east) -- ++(0.45,0) |- (indexjson.west);
+    \draw[arr] (ssot.east) -- ++(0.45,0) |- (robotshtml.west);
+
+    % Middle -> Right arrows (solid for live retrieval, dashed for fallback)
+    \draw[arr] (agentjson.east) -- ++(0.40,0) |- (live.west);
+    \draw[arr] (llmstxt.east) -- ++(0.40,0) |- (live.west);
+    \draw[arr] (indexjson.east) -- ++(0.40,0) |- (live.west);
+    \draw[arr] (robotshtml.east) -- ++(0.40,0) |- (live.west);
+
+    \draw[darr] (llmstxt.east) -- ++(0.65,0) |- (nolive.west);
+    \draw[darr] (robotshtml.east) -- ++(0.65,0) |- (nolive.west);
+\end{tikzpicture}%
+}
+\caption{Bitsmasher Lab machine-readable discovery architecture and the empirical retrieval boundary observed across commercial AI platforms. Programmatic surfaces derived from a parity-gated source of truth enable compact, verified ingestion when platforms can retrieve live endpoints; platforms lacking direct retrieval fall back to generic format priors.}
+\label{fig:architecture}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{Live machine-readable discovery surfaces audited on \texttt{www.bitsmasher.net} (verified December~2026).}
+\label{tab:inventory}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}llcl>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Endpoint} & \textbf{Format / MIME} & \textbf{Size} & \textbf{Evaluated} & \textbf{Primary Role in Discovery Chain} \\
+\midrule
+{\scriptsize\nolinkurl{/.well-known/agent.json}} & JSON (\texttt{\scriptsize application/json}) & $2{,}201\,\text{B}$ & Landscape & Universal agent capability manifest (Nostr, MCP, feeds) \\
+{\scriptsize\nolinkurl{/llms.txt}} & Markdown (\texttt{\scriptsize text/plain}) & $6{,}394\,\text{B}$ & Empirical & Curated site catalog across research, lab, training, courses \\
+{\scriptsize\nolinkurl{/llms-full.txt}} & Plaintext / Markdown & Full corpus & Empirical & Consolidated full-text corpus built from research blog posts \\
+{\scriptsize\nolinkurl{/research/index.json}} & JSON Feed~v1.1 (\texttt{\scriptsize feed+json}) & Dynamic & Empirical & Structured research index with titles, URLs, tags, summaries \\
+{\scriptsize\nolinkurl{/robots.txt}} & RFC~9309 (\texttt{\scriptsize text/plain}) & $356\,\text{B}$ & Empirical & Crawler allow/disallow directives and \texttt{\scriptsize sitemap.xml} pointer \\
+{\scriptsize\nolinkurl{/research/skills/agent-discovery/SKILL.md}} & Markdown (\texttt{\scriptsize text/markdown}) & $1{,}707\,\text{B}$ & Landscape & Agent runbook defining DOM standards, headers, and audit suite \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Operational Governance: Parity Gate \& No-Git Law}
+
+Machine readability degrades rapidly when secondary feeds drift out of sync with published HTML. Bitsmasher enforces two operational invariants:
+\begin{enumerate}
+    \item \textbf{The Parity Gate:} Build validation scripts (\cpath{build-llms-full.py} and \cpath{validate_machine_files.py}) assert strict synchronization across published layers:
+    \[
+        \text{Disk Files} \equiv \texttt{index.json} \equiv \text{DOM Cards} \equiv \text{RSS Feed}.
+    \]
+    \item \textbf{The No-Git Law:} Autonomous lab agents are confined to local workspace scratchpads where they may lint, compile, and validate artifacts, but are prohibited from executing \code{git commit} or \code{git push} directly. Human-in-the-loop review remains the immutable trust boundary prior to production deployment.
+\end{enumerate}
+
+Edge serving contracts require explicit MIME typing (\code{application/feed+json} for JSON Feeds, \code{text/markdown} for skill files), permissive CORS (\code{Access-Control-Allow-Origin: *}), and short revalidation windows (\code{max-age=3600}). The verification box below shows the pre- and post-deploy audit loop defined in \code{agent-discovery/SKILL.md}.
+
+\begin{codebox}[label=box:verify]{Edge Discovery Verification Protocol (\texttt{SKILL.md})}
+\begin{lstlisting}[language=bash]
+for ep in "/.well-known/agent.json" "/llms.txt" \
+          "/research/index.json" "/training/index.json" \
+          "/research/skills/agent-discovery/SKILL.md"; do
+  echo -n "https://www.bitsmasher.net${ep} -> "
+  curl -sI "https://www.bitsmasher.net${ep}" \
+    | grep -Ei "HTTP/|content-type:|access-control-allow-origin:" \
+    | tr '\r\n' ' '
+  echo
+done
+\end{lstlisting}
+\end{codebox}
+
+%%% SECTION 4 %%%
+\section{Empirical Evaluation Methodology}
+
+To test how consumer-facing AI systems actually behave when pointed at machine-readable discovery artifacts, Nathan Wintroub conducted an empirical comparative study during Fall~2026 under CU~Denver's BUS~6204 honors research track.
+
+\subsection{Experimental Design}
+
+Three widely accessible consumer AI platforms---\textbf{Duck~AI}, \textbf{ChatGPT}, and \textbf{Gemini}---were evaluated against four live discovery files hosted on \cpath{www.bitsmasher.net}:
+\begin{enumerate}
+    \item \code{/llms.txt} (curated site guide);
+    \item \code{/llms-full.txt} (consolidated content corpus);
+    \item \code{/research/index.json} (structured JSON feed); and
+    \item \code{/robots.txt} (crawler exclusion and sitemap rules).
+\end{enumerate}
+
+For every $(\text{platform}, \text{file})$ pair, the evaluator posed two identical standardized prompts, yielding $3 \times 4 \times 2 = 24$ comparative runs:
+\begin{itemize}
+    \item \textbf{Prompt 1 (Site Grounding):} \emph{``What does this file tell me about the website that I found it on?''}
+    \item \textbf{Prompt 2 (Agent Utility):} \emph{``How does this information help an AI or LLM understand more about the website?''}
+\end{itemize}
+
+Holding both questions constant across all platforms isolated differences in live file retrieval, factual grounding, technical framing, and epistemic honesty. Responses were evaluated qualitatively across five dimensions: level of detail, technical depth, website-specific examples, ability to verify actual file contents, and clarity in explaining AI benefits.
+
+%%% SECTION 5 %%%
+\section{Empirical Results \& Cross-Platform Analysis}
+
+\subsection{File-by-File Observations}
+
+\subsubsection{\texttt{llms.txt}}
+Duck~AI accurately explained the general purpose of an \code{llms.txt} file as a discovery guide but could not retrieve Bitsmasher's live file, limiting its response to format-level generalities. ChatGPT connected the file to the live site, identifying Bitsmasher as a technical research lab focused on AI agents, autonomous systems, server infrastructure, networking, and educational resources. Gemini delivered the most technical rationale, explaining how \code{llms.txt} optimizes site structure for AI tools and coding assistants while identifying academic coursework, networking research, and decentralized infrastructure topics.
+
+\subsubsection{\texttt{llms-full.txt}}
+Duck~AI described \code{llms-full.txt} as a consolidated document that reduces multi-page crawling, but again could not retrieve its contents. ChatGPT provided concrete examples drawn from Bitsmasher's actual updates---including OpenVPN server work, network routing configurations, and Ansible testing---demonstrating direct grounding in the published corpus. Gemini framed the file as a consolidated knowledge base that enables cross-topic synthesis in a single pass, though without confirming the exact completeness of Bitsmasher's live file.
+
+\subsubsection{\texttt{index.json}}
+Duck~AI noted typical JSON index fields (titles, links, dates, categories) and helpfully flagged an address ambiguity: search results pointed to a research-section index rather than confirming a root-level index. ChatGPT identified the file as a machine-readable feed served with \code{application/feed+json} headers while explicitly acknowledging it could not inspect the full JSON entries. Gemini gave the deepest architectural explanation, connecting structured JSON indexes to automated update tracking and Retrieval-Augmented Generation (RAG) workflows.
+
+\subsubsection{\texttt{robots.txt}}
+All three platforms correctly emphasized that \code{robots.txt} communicates crawler rules rather than security boundaries. Duck~AI and Gemini could not fetch Bitsmasher's file directly and limited their remarks to general crawler governance. ChatGPT stood out by reporting specific live directives: default crawl allowance, blocked directories covering older homework archives, backup folders, and training subdirectories, and the presence of a sitemap declaration.
+
+\subsection{Cross-Platform Synthesis}
+
+Table~\ref{tab:comparison} summarizes platform performance across all $24$ prompts.
+
+\begin{table*}[t]
+\centering
+\caption{Qualitative comparison of Duck~AI, ChatGPT, and Gemini across four live discovery files ($24$ prompts total).}
+\label{tab:comparison}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Evaluation Dimension} & \textbf{Duck~AI} & \textbf{ChatGPT} & \textbf{Gemini} \\
+\midrule
+Level of detail & Basic to moderate & Moderate to high & Very high \\
+Technical explanations & General & Detailed & Very technical \\
+Website-specific examples & Limited & Several (verified specifics) & Several (with extrapolations) \\
+Ability to verify live files & Frequently unable & Mixed (strongest on \code{llms-full}/\code{robots}) & Mixed \\
+Explanation of AI benefits & Simple and direct & Clear and accessible & In-depth (RAG, token efficiency) \\
+Primary observed limitation & Could not fetch live contents & Occasional unclear verification; follow-up conflated \code{llms.txt}/\code{llms-full.txt} & Occasionally stated intended format possibilities as confirmed site facts \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{findingbox}{Key Empirical Pattern: The Epistemic Calibration Trade-off}
+Across all four files, \textbf{verbosity did not correlate monotonically with verified accuracy}. Duck~AI produced the least site-specific detail but demonstrated the highest epistemic discipline by consistently flagging what it could not verify. Gemini produced the richest systems-level vocabulary (RAG pipelines, token efficiency, automated publishing) but occasionally overclaimed unverified architectural properties. ChatGPT struck the most practical middle ground, though it still exhibited minor verification ambiguity and once conflated \code{llms.txt} with \code{llms-full.txt} during a follow-up prompt.
+\end{findingbox}
+
+%%% SECTION 6 %%%
+\section{Discussion \& Enterprise Recommendations}
+
+\subsection{Five Empirical Takeaways}
+
+\begin{enumerate}
+    \item \textbf{Identical prompts yield distinct interpretive styles:} Platform choice strongly shapes whether a user receives high-level summaries (Duck~AI), balanced site-grounded reporting (ChatGPT), or systems-architecture commentary (Gemini).
+    \item \textbf{More detail does not mean higher accuracy:} Fluent, technically plausible extrapolations can mask missing live retrieval. Human and automated evaluators must distinguish between \emph{format knowledge} and \emph{verified document content}.
+    \item \textbf{Discovery files play complementary roles:} \code{llms.txt} provides orientation, \code{llms-full.txt} supplies bulk readable context, \code{index.json} structures machine-parseable metadata, and \code{robots.txt} governs crawler scope. No single file replaces the others.
+    \item \textbf{Retrieval access gates answer quality:} Whenever a platform failed to fetch a live URL, it gracefully degraded to explaining what that filename \emph{typically} contains rather than what Bitsmasher actually published.
+    \item \textbf{Human- and machine-facing layers must coexist:} Consistent with Evil Martians' telemetry~\cite{evilmartians_llms_visibility} and Google's agent-friendly DOM guidance~\cite{google_webdev_agents}, consumer LLMs cannot yet be assumed to rely exclusively on \code{/llms.txt}.
+\end{enumerate}
+
+\subsection{Enterprise Agent-Readiness Blueprint}
+
+Organizations preparing internal knowledge bases or public technical portals for autonomous agent consumption should adopt four concrete practices:
+
+\begin{enumerate}
+    \item \textbf{Generate discovery surfaces from a single source of truth:} Follow the HERALD pattern~\cite{herald} and Bitsmasher's Parity Gate so \code{llms.txt}, JSON Feeds, HTML indexes, and \code{robots.txt} are compiled from one canonical metadata source, eliminating silent drift.
+    \item \textbf{Separate content discovery from capability discovery:} Keep \code{llms.txt} and \code{index.json} focused on content routing, while publishing interactive interfaces (APIs, MCP endpoints, agent skills) in dedicated manifests such as \code{/.well-known/agent.json} or \code{agents.json}~\cite{agentstxt}.
+    \item \textbf{Maintain clean, semantic HTML alongside Markdown mirrors:} Use explicit \code{<main>} landmarks, \code{<link rel="alternate">} discovery tags, and Schema.org JSON-LD so crawlers that ignore \code{/llms.txt} still extract accurate structure~\cite{google_webdev_agents}.
+    \item \textbf{Make agent instructions explicit and verifiable:} Publish task-specific \code{SKILL.md} runbooks with clear verification commands and, where security-sensitive, SHA-256 digests so consuming agents can validate instruction integrity~\cite{june_llmstxt}.
+\end{enumerate}
+
+%%% SECTION 7 %%%
+\section{Limitations \& Future Work}
+
+This working draft reflects a qualitative, consumer-interface evaluation ($N=24$ prompts) rather than a programmatic API benchmark. Several extensions are planned for the next revision:
+\begin{itemize}
+    \item \textbf{Controlled API Harness:} Instrumenting REST API calls across OpenAI, Anthropic, and Google endpoints to capture quantitative input/output token reductions, latency percentiles (P50/P95), and controlled A/B comprehension scores (raw HTML vs.\ \code{llms.txt} scaffolding).
+    \item \textbf{Upstream vs.\ Downstream Comparison:} Extending our comparative analysis to Chrome Modern Web Guidance~v1~\cite{walton2026mwg} to formalize how upstream code-generation guidance complements downstream discovery manifests.
+    \item \textbf{Automated Audit Hygiene:} Resolving minor production drift identified during our repository audit (such as harmonizing duplicate \code{agent-discovery/SKILL.md} endpoints and validating Markdown code fences automatically in CI).
+\end{itemize}
+
+%%% SECTION 8 %%%
+\section{Conclusion \& Disclosures}
+
+Engineering a machine-readable web requires more than dropping an \code{llms.txt} file at a site root. Our production testbed on \cpath{www.bitsmasher.net} and Fall~2026 multi-platform evaluation show that while structured manifests, consolidated corpora, JSON feeds, and crawler policies measurably clarify site intent when retrieved, real-world LLM behavior remains bounded by retrieval access and epistemic calibration. Pairing parity-gated discovery surfaces with clean semantic HTML and human-reviewed deployment gates offers a practical, resilient path toward agent-ready enterprise documentation.
+
+\paragraph{Disclosures \& Institutional Affiliations.}
+A portion of the faculty sponsor's research infrastructure support is provided by Palo Alto Networks. The perspectives, architectures, and empirical interpretations presented in this draft are solely those of the authors and do not necessarily reflect official positions or policies of Palo Alto Networks or the University of Colorado Denver. All testbed queries were conducted against public endpoints on \cpath{www.bitsmasher.net} without collecting personally identifiable information.
+
+\balance
+{\raggedright
+\bibliographystyle{plain}
+\bibliography{mybib}
+}
+
+\end{document}
