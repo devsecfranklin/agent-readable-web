@@ -60,7 +60,7 @@ Recent community proposals and production engineering efforts converge around se
     \item \textbf{Unified Generation \& Verifiable Chains:} Projects such as HERALD~\cite{herald} generate \code{robots.txt}, \code{sitemap.xml}, \code{llms.txt}, and \code{agents.txt} from one configuration to prevent drift, while June~\cite{june_llmstxt} links indexes, clean page mirrors, and cryptographic verification digests so agents can validate downloaded instructions.
 \end{itemize}
 
-Crucially, production telemetry tempers naive optimism about standalone Markdown files. Evil Martians' \code{llms-visibility} analysis~\cite{evilmartians_llms_visibility} found that a large share of automated LLM traffic (notably consumer browsing agents) still fetches rendered HTML rather than requesting \code{/llms.txt} or \code{.md} alternates by default. Similarly, Google's \code{web.dev} guidance~\cite{google_webdev_agents} emphasizes semantic HTML, accessible names and roles, and stable DOM landmarks for agents navigating through accessibility trees. Meanwhile, Chrome's Modern Web Guidance~v1~\cite{walton2026mwg} addresses the complementary \emph{upstream} problem---guiding code-generation agents to produce modern web code---whereas \code{llms.txt} and structured feeds target \emph{downstream} content comprehension. Enterprises therefore require a layered strategy: clean semantic HTML for universal compatibility paired with structured discovery manifests for high-efficiency agentic ingestion.
+Crucially, production telemetry tempers naive optimism about standalone Markdown files. Evil Martians' \code{llms-visibility} analysis~\cite{evilmartians_llms_visibility} found that a large share of automated LLM traffic (notably consumer browsing agents) still fetches rendered HTML rather than requesting \code{/llms.txt} or \code{.md} alternates by default. As synthesized in our Phase~1 landscape survey (\cpath{report/discovery-landscape-notes.md}), each format solves a distinct layer of the discovery stack: JSON feeds and \code{llms.txt} help an agent locate and understand content; \code{SKILL.md} teaches repeatable task workflows; \code{AGENTS.md} establishes repository-level governance guardrails; and semantic HTML with structured metadata helps agents interpret individual pages. Similarly, Google's \code{web.dev} guidance~\cite{google_webdev_agents} emphasizes semantic HTML, accessible names and roles, and stable DOM landmarks for agents navigating through accessibility trees. Meanwhile, Chrome's Modern Web Guidance~v1~\cite{walton2026mwg} addresses the complementary \emph{upstream} problem---guiding code-generation agents to produce modern web code---whereas \code{llms.txt} and structured feeds target \emph{downstream} content comprehension. Enterprises therefore require a layered strategy: clean semantic HTML for universal compatibility paired with structured discovery manifests for high-efficiency agentic ingestion.
 
 %%% SECTION 3 %%%
 \section{Testbed Architecture: \texttt{bitsmasher.net}}
@@ -230,6 +230,30 @@ Primary observed limitation & Could not fetch live contents & Occasional unclear
 Across all four files, \textbf{verbosity did not correlate monotonically with verified accuracy}. Duck~AI produced the least site-specific detail but demonstrated the highest epistemic discipline by consistently flagging what it could not verify. Gemini produced the richest systems-level vocabulary (RAG pipelines, token efficiency, automated publishing) but occasionally overclaimed unverified architectural properties. ChatGPT struck the most practical middle ground, though it still exhibited minor verification ambiguity and once conflated \code{llms.txt} with \code{llms-full.txt} during a follow-up prompt.
 \end{findingbox}
 
+\subsection{Repository Dogfooding: Quantitative Benchmark}
+
+To validate whether the same discovery friction applies to software and research repositories, we applied our discovery triad (\code{llms.txt}, \code{llms-full.txt}, \code{index.json}, \code{.well-known/agent.json}, \code{robots.txt}, and a repository-level \code{AGENTS.md} governance contract) to this project's own GitHub repository (\cpath{github.com/devsecfranklin/agent-readable-web}). We then executed a controlled A/B probe using a local \code{qwen2.5-coder:latest} instance ($\text{temperature}=0.0$, $32\text{K}$ context) asking the model to identify (1)~the research questions, (2)~completed deliverables, and (3)~immutable or off-limits files.
+
+\begin{table}[t]
+\centering
+\caption{Repository dogfooding benchmark (\code{qwen2.5-coder:latest}): unassisted GitHub HTML vs.\ structured manifests (\code{llms.txt} + \code{AGENTS.md}).}
+\label{tab:dogfood}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Raw HTML} & \textbf{Manifests} \\
+\midrule
+Raw payload (chars) & $266{,}086$ (trunc.\ $24\text{K}$) & $6{,}349$ \\
+Prompt tokens & $6{,}878$ & $1{,}685$ \\
+Output tokens & $174$ & $224$ \\
+Wall-clock latency & $20.88\,\text{s}$ & $2.49\,\text{s}$ \\
+Deliverables \& rules found & No & Yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As summarized in Table~\ref{tab:dogfood} (full trace in \cpath{data/traces/repo-self-test.md}), raw GitHub HTML ($266{,}086$~characters) buried repository metadata beneath navigation chrome; even truncated to $24{,}000$~characters ($6{,}878$ prompt tokens, $20.88\,\text{s}$), the model could not identify any deliverables or governance boundaries. Supplying \code{llms.txt} and \code{AGENTS.md} reduced prompt tokens by $75.5\%$ ($4.08\times$ fewer tokens) and wall-clock latency by $88.1\%$ ($8.39\times$ faster) while accurately surfacing both deliverables and immutable archive rules.
+
 %%% SECTION 6 %%%
 \section{Discussion \& Enterprise Recommendations}
 
@@ -259,8 +283,8 @@ Organizations preparing internal knowledge bases or public technical portals for
 
 This working draft reflects a qualitative, consumer-interface evaluation ($N=24$ prompts) rather than a programmatic API benchmark. Several extensions are planned for the next revision:
 \begin{itemize}
-    \item \textbf{Controlled API Harness:} Instrumenting REST API calls across OpenAI, Anthropic, and Google endpoints to capture quantitative input/output token reductions, latency percentiles (P50/P95), and controlled A/B comprehension scores (raw HTML vs.\ \code{llms.txt} scaffolding).
-    \item \textbf{Upstream vs.\ Downstream Comparison:} Extending our comparative analysis to Chrome Modern Web Guidance~v1~\cite{walton2026mwg} to formalize how upstream code-generation guidance complements downstream discovery manifests.
+    \item \textbf{Multi-Provider Cloud API Harness:} Building on our local repository dogfooding benchmark (Table~\ref{tab:dogfood}), instrumenting REST API calls across OpenAI, Anthropic, and Google endpoints to capture cross-provider token reductions and latency percentiles (P50/P95) at scale.
+    \item \textbf{Upstream vs.\ Downstream Comparison:} Extending our comparative analysis to Chrome Modern Web Guidance~v1~\cite{walton2026mwg} and \cpath{docs/chrome-modern-web-guidance-comparison.md} to formalize how upstream code-generation guidance complements downstream discovery manifests.
     \item \textbf{Automated Audit Hygiene:} Resolving minor production drift identified during our repository audit (such as harmonizing duplicate \code{agent-discovery/SKILL.md} endpoints and validating Markdown code fences automatically in CI).
 \end{itemize}
 
