@@ -13,7 +13,7 @@
         {\LARGE\bfseries \papertitle\par}\vspace{9pt}
         {\normalsize\bfseries Franklin E. Diaz\textsuperscript{1,2}\,[Principal Investigator]\, \,and\, Nathan Wintroub\textsuperscript{1}\,[Researcher]}\\[4pt]
         {\small \textsuperscript{1}Business School, Information Systems, University of Colorado Denver (Office: BUS 6204) \quad $\cdot$ \quad \textsuperscript{2}Bitsmasher Lab}\\[2pt]
-        {\footnotesize\color{medgray} Faculty Sponsor: \href{mailto:franklin.diaz@ucdenver.edu}{franklin.diaz@ucdenver.edu} \,|\, \href{mailto:franklin@bitsmasher.net}{franklin@bitsmasher.net} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0000-0003-4586-8500}{0000-0003-4586-8500}}\\[2pt]
+        {\footnotesize\color{medgray} Principal Investigator: \href{mailto:franklin.diaz@ucdenver.edu}{franklin.diaz@ucdenver.edu} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0000-0003-4586-8500}{0000-0003-4586-8500}}\\[2pt]
         {\footnotesize\color{medgray} Researcher: \href{mailto:nathan.wintroub@ucdenver.edu}{nathan.wintroub@ucdenver.edu} \quad $\cdot$ \quad Date: December 2, 2026 \quad $\cdot$ \quad Status: Working Draft (v0.1) \quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.24785754}{DOI: 10.5281/zenodo.24785754} \quad $\cdot$ \quad \href{https://github.com/devsecfranklin/agent-readable-web}{github.com/devsecfranklin/agent-readable-web}}
     \end{center}
     \vspace{4pt}
@@ -278,10 +278,14 @@ Organizations preparing internal knowledge bases or public technical portals for
     \item \textbf{Make agent instructions explicit and verifiable:} Publish task-specific \code{SKILL.md} runbooks with clear verification commands and, where security-sensitive, SHA-256 digests so consuming agents can validate instruction integrity~\cite{june_llmstxt}.
 \end{enumerate}
 
+\subsection{Security Considerations: Indirect Prompt Injection}
+
+Because \code{llms.txt}, \code{llms-full.txt}, and \code{SKILL.md} are untrusted external inputs retrieved at runtime, they introduce an \textbf{indirect prompt injection} surface: a malicious or compromised host can embed deceptive directives, hidden tool-invocation instructions, or spoofed capability claims inside machine-readable manifests. Consuming agent frameworks should enforce three defenses: (1)~treat \code{llms.txt} strictly as an untrusted content index rather than an authoritative control channel; (2)~bind agent execution to explicit governance contracts (such as \code{AGENTS.md}) that enforce read-only defaults and require human confirmation before state-changing or external actions; and (3)~verify downloaded \code{SKILL.md} runbooks against pinned SHA-256 digests~\cite{june_llmstxt} before execution.
+
 %%% SECTION 7 %%%
 \section{Limitations \& Future Work}
 
-This working draft reflects a qualitative, consumer-interface evaluation ($N=24$ prompts) rather than a programmatic API benchmark. Several extensions are planned for the next revision:
+This working draft reflects a qualitative, consumer-interface evaluation ($N=24$ prompts) on English-language endpoints and prompts rather than a multilingual or programmatic multi-cloud API benchmark. Several extensions are planned for the next revision:
 \begin{itemize}
     \item \textbf{Multi-Provider Cloud API Harness:} Building on our local repository dogfooding benchmark (Table~\ref{tab:dogfood}), instrumenting REST API calls across OpenAI, Anthropic, and Google endpoints to capture cross-provider token reductions and latency percentiles (P50/P95) at scale.
     \item \textbf{Upstream vs.\ Downstream Comparison:} Extending our comparative analysis to Chrome Modern Web Guidance~v1~\cite{walton2026mwg} and \cpath{docs/chrome-modern-web-guidance-comparison.md} to formalize how upstream code-generation guidance complements downstream discovery manifests.
@@ -293,8 +297,18 @@ This working draft reflects a qualitative, consumer-interface evaluation ($N=24$
 
 Engineering an agent-readable web requires more than dropping an \code{llms.txt} file at a site root. Our production testbed on \cpath{www.bitsmasher.net} and Fall~2026 multi-platform evaluation show that while structured manifests, consolidated corpora, JSON feeds, and crawler policies measurably clarify site intent when retrieved, real-world LLM behavior remains bounded by retrieval access and epistemic calibration. Pairing parity-gated discovery surfaces with clean semantic HTML and human-reviewed deployment gates offers a practical, resilient path toward agent-ready enterprise documentation.
 
-\paragraph{Disclosures \& Institutional Affiliations.}
-A portion of the faculty sponsor's research infrastructure support is provided by Palo Alto Networks. The perspectives, architectures, and empirical interpretations presented in this draft are solely those of the authors and do not necessarily reflect official positions or policies of Palo Alto Networks or the University of Colorado Denver. All testbed queries were conducted against public endpoints on \cpath{www.bitsmasher.net} without collecting personally identifiable information.
+%%% SECTION 9 %%%
+\section{Funding Disclosure, Institutional Affiliation \& Compliance}
+
+{\footnotesize
+\begin{itemize}[itemsep=1.5pt, topsep=2pt]
+    \item \textbf{Institutional Affiliation:} This research is conducted by Principal Investigator \textbf{Franklin E.~Diaz}, Adjunct Faculty in Information Systems, Business School, \textbf{University of Colorado Denver} (Office: BUS~6204; ORCID: \href{https://orcid.org/0000-0003-4586-8500}{\code{0000-0003-4586-8500}}), and Researcher \textbf{Nathan Wintroub} (\href{mailto:nathan.wintroub@ucdenver.edu}{\code{nathan.wintroub@ucdenver.edu}}), in collaboration with \textbf{Bitsmasher Lab}.
+    \item \textbf{Funding Status \& Federal Grant Compliance:} The testbed infrastructure (\cpath{www.bitsmasher.net}), empirical evaluations, and repository artifacts documented in this working draft were \textbf{independently self-funded} on private on-premises laboratory equipment; \textbf{no direct federal grant funds were expended} in the production of this draft. This work informs ongoing federal and institutional sponsored-project proposals routed through the \textbf{University of Colorado Denver Office of Grants and Contracts (OGC)} and \textbf{Research Development Office (RDO)} (including National Science Foundation Secure and Trustworthy Cyberspace [NSF SaTC] and cloud research credit programs). In accordance with \textbf{2~CFR Part~200} and \textbf{NSF Proposal \& Award Policies \& Procedures Guide (PAPPG)} requirements, any subsequent phases, derivative publications, or benchmark evaluations supported by federal awards or shared federally subsidized HPC infrastructure will explicitly cite all applicable federal award numbers.
+    \item \textbf{Federal Disclaimer:} \emph{Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the University of Colorado Denver, the National Science Foundation, or any other funding agency.}
+    \item \textbf{Conflict of Interest (COI) Disclosure:} The Principal Investigator maintains current institutional Conflict of Interest disclosures through the University of Colorado electronic Research Administration (\cpath{era.cu.edu}) system and completed CU Denver OGC sponsored-projects compliance training. This work represents independent academic and laboratory research distinct from commercial employment affiliations. All testbed queries were conducted against public endpoints on \cpath{www.bitsmasher.net} and \cpath{github.com/devsecfranklin/agent-readable-web} without collecting personally identifiable information.
+    \item \textbf{Use of Generative AI and AI-Assisted Tools:} During the preparation of this manuscript and its supporting engineering artifacts, the authors used Google Gemini models (via Google Antigravity) and local Ollama/OpenClaw agent tooling to assist with \LaTeX\ build scaffolding, repository manifest generation, script drafting, and editorial polishing, alongside the evaluated commercial and local models (Duck~AI, ChatGPT, Gemini, and \code{qwen2.5-coder:latest}). All architectural decisions, empirical measurements, citations, and analytical claims were independently reviewed, verified, and approved by the human authors, who assume sole responsibility for the accuracy and integrity of this work.
+\end{itemize}
+}
 
 \balance
 {\raggedright

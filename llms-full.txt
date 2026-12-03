@@ -150,7 +150,7 @@ done
 # Fall 2026 Honors Research Project — Final Report
 
 > **Authors:** Franklin Diaz (Principal Investigator) & Nathan Wintroub (Researcher) (`nathan.wintroub@ucdenver.edu`)  
-> **Faculty Sponsor:** Franklin Diaz, CU Denver Business School (BUS 6204)  
+> **Principal Investigator:** Franklin Diaz, CU Denver Business School (BUS 6204)  
 > **Testbed:** [www.bitsmasher.net](https://www.bitsmasher.net)  
 > **Date:** December 2, 2026  
 > **Original Submission:** [`data/submissions/2026-12-02-final-report.docx`](../data/submissions/2026-12-02-final-report.docx)

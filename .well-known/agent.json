@@ -10,7 +10,7 @@
   "contact": {
     "name": "Franklin E. Diaz",
     "orcid": "0000-0003-4586-8500",
-    "email": "franklin@bitsmasher.net"
+    "email": "franklin.diaz@ucdenver.edu"
   },
   "capabilities": {
     "llms_manifest": "llms.txt",
