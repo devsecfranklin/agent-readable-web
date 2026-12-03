@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Read the Compiled White Paper (PDF)
+    url: https://github.com/devsecfranklin/agent-readable-web/blob/main/paper/agent-readable-web-whitepaper.pdf
+    about: Latest compiled two-column PDF draft
+  - name: Machine-Readable Agent Index (llms.txt)
+    url: https://github.com/devsecfranklin/agent-readable-web/blob/main/llms.txt
+    about: Canonical discovery index linking white paper, reports, traces, and manifests
+  - name: Empirical Final Report (report/final-report.md)
+    url: https://github.com/devsecfranklin/agent-readable-web/blob/main/report/final-report.md
+    about: Fall 2026 24-prompt evaluation across Duck AI, ChatGPT, and Gemini
