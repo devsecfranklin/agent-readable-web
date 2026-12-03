@@ -1,4 +1,6 @@
-# Machine-Readable Content & LLM Evaluation
+# Agent-Readable Web
+
+> *Machine-Readable Content & Empirical LLM Discovery Evaluation*
 
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0003--4586--8500-brightgreen)](https://orcid.org/0000-0003-4586-8500)
 
@@ -61,32 +63,32 @@ Additional reference artifacts surveyed in the discovery landscape phase:
 - **Retrieval gates answer quality:** Platforms unable to fetch a live file fell back to generic explanations of what the format *typically* contains rather than what Bitsmasher's file actually contained.
 
 Read the full write-ups, white paper draft, and presentation:
-- **[White Paper Draft PDF](paper/machine-web-whitepaper.pdf)** ([LaTeX source](paper/machine-web-whitepaper.tex) | [BibTeX](paper/mybib.bib) | [Makefile](paper/Makefile)) — *Engineering the Machine-Readable Web* (5-page two-column working draft, v0.1)
+- **[White Paper Draft PDF](paper/agent-readable-web-whitepaper.pdf)** ([LaTeX source](paper/agent-readable-web-whitepaper.tex) | [BibTeX](paper/mybib.bib) | [Makefile](paper/Makefile)) — *Engineering the Agent-Readable Web* (5-page two-column working draft, v0.1)
 - **[Final Report](report/final-report.md)** — Empirical comparison of Duck AI, ChatGPT, and Gemini across all 4 files
 - **[Discovery Landscape & Pattern Notes](report/discovery-landscape-notes.md)** — Phase 1 survey of `llms.txt`, `agents.txt`, HERALD, Evil Martians `llms-visibility`, and June
-- **[Slide Deck PDF](slides/ai-machine-readability.pdf)** ([LaTeX source](slides/ai-machine-readability.tex) | [Live Demo Script](slides/SCRIPT.md)) — *Engineering the Machine-Readable Web* (7-slide Beamer presentation)
+- **[Slide Deck PDF](slides/agent-readable-web.pdf)** ([LaTeX source](slides/agent-readable-web.tex) | [Live Demo Script](slides/SCRIPT.md)) — *Engineering the Agent-Readable Web* (7-slide Beamer presentation)
 
 ---
 
 ## Repository Structure
 
 ```text
-machine-web/
+agent-readable-web/
 ├── README.md                                  # Project overview, methodology, and findings summary
 ├── SKILL.md                                   # Agent discovery & machine readability skill specification
 ├── .gitignore                                 # Ignores LaTeX build artifacts and OS noise
 ├── paper/
-│   ├── machine-web-whitepaper.tex             # Two-column white paper LaTeX source (template-latex house style)
+│   ├── agent-readable-web-whitepaper.tex      # Two-column white paper LaTeX source (template-latex house style)
 │   ├── preamble.tex                           # House style preamble (DRAFT watermark, fancyhdr, TikZ, tcolorbox)
 │   ├── mybib.bib                              # BibTeX references
 │   ├── Makefile                               # pdflatex + bibtex build targets (make, make check-log, make clean-aux)
-│   └── machine-web-whitepaper.pdf             # Compiled 5-page white paper PDF (Working Draft v0.1)
+│   └── agent-readable-web-whitepaper.pdf      # Compiled 5-page white paper PDF (Working Draft v0.1)
 ├── report/
 │   ├── final-report.md                        # Markdown export of the Dec 2026 final honors report
 │   └── discovery-landscape-notes.md           # Markdown export of the Oct 2026 discovery pattern survey
 ├── slides/
-│   ├── ai-machine-readability.tex             # Beamer LaTeX source (7 slides)
-│   ├── ai-machine-readability.pdf             # Compiled slide deck PDF
+│   ├── agent-readable-web.tex                 # Beamer LaTeX source (7 slides)
+│   ├── agent-readable-web.pdf                 # Compiled slide deck PDF
 │   ├── SCRIPT.md                              # 3-step live autonomous site discovery demo script
 │   └── compile.sh                             # Portable two-pass pdflatex build script
 ├── images/                                    # Figures extracted from the discovery landscape document

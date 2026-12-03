@@ -1,4 +1,4 @@
-TARGET = machine-web-whitepaper
+TARGET = agent-readable-web-whitepaper
 
 .PHONY: all pdf clean-aux clean check-log
 

@@ -1,4 +1,4 @@
-% !TeX root = machine-web-whitepaper.tex
+% !TeX root = agent-readable-web-whitepaper.tex
 % !TeX program = pdflatex
 % https://orcid.org/0000-0003-4586-8500
 \input{preamble}
@@ -14,7 +14,7 @@
         {\normalsize\bfseries Franklin E. Diaz\textsuperscript{1,2} \,and\, Nathan Wintroub\textsuperscript{1}}\\[4pt]
         {\small \textsuperscript{1}Business School, Information Systems, University of Colorado Denver (Office: BUS 6204) \quad $\cdot$ \quad \textsuperscript{2}Bitsmasher Lab}\\[2pt]
         {\footnotesize\color{medgray} Faculty Sponsor: \href{mailto:franklin.diaz@ucdenver.edu}{franklin.diaz@ucdenver.edu} \,|\, \href{mailto:franklin@bitsmasher.net}{franklin@bitsmasher.net} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0000-0003-4586-8500}{0000-0003-4586-8500}}\\[2pt]
-        {\footnotesize\color{medgray} Researcher: \href{mailto:nathan.wintroub@ucdenver.edu}{nathan.wintroub@ucdenver.edu} \quad $\cdot$ \quad Date: December 2, 2026 \quad $\cdot$ \quad Status: Working Draft (v0.1) \quad $\cdot$ \quad \href{https://github.com/n0ctilucent/machine-web}{github.com/n0ctilucent/machine-web}}
+        {\footnotesize\color{medgray} Researcher: \href{mailto:nathan.wintroub@ucdenver.edu}{nathan.wintroub@ucdenver.edu} \quad $\cdot$ \quad Date: December 2, 2026 \quad $\cdot$ \quad Status: Working Draft (v0.1) \quad $\cdot$ \quad \href{https://github.com/n0ctilucent/agent-readable-web}{github.com/n0ctilucent/agent-readable-web}}
     \end{center}
     \vspace{4pt}
     \noindent\color{darkblue}\rule{\linewidth}{0.8pt}\color{black}
@@ -23,7 +23,7 @@
         \small
         \noindent\textbf{\color{darkblue}Abstract---}As commercial large language models (LLMs) and autonomous agents increasingly mediate how users discover and synthesize technical documentation, traditional human-first websites impose a severe \emph{agent tax}: models must parse hundreds of kilobytes of layout HTML, CSS, and client-side scripts to extract a handful of domain facts. This white paper examines the architecture and empirical performance of web-native machine discovery surfaces deployed on a live technical research site (\cpath{www.bitsmasher.net}), including \code{/.well-known/agent.json} ($2{,}201\,\text{B}$), \code{/llms.txt} ($6{,}394\,\text{B}$), \code{/llms-full.txt}, \code{/research/index.json} (JSON Feed~v1.1), \code{/research/skills/agent-discovery/SKILL.md} ($1{,}707\,\text{B}$), and \code{/robots.txt}. Drawing on a Fall~2026 empirical evaluation comparing three commercial AI platforms---Duck~AI, ChatGPT, and Gemini---across four live discovery files ($24$ standardized prompts), we analyze how retrieval capability, format semantics, and epistemic calibration interact in practice. Our results establish five operational takeaways: (1)~identical prompts yield sharply divergent depth across platforms; (2)~technical verbosity does not guarantee verified accuracy, with Gemini offering the richest architectural framing while occasionally extrapolating beyond verified file contents and Duck~AI remaining most cautious about unverified claims; (3)~ChatGPT delivered the strongest balance of verified site-specific evidence and clarity; (4)~live retrieval capability fundamentally gates answer quality, separating site-specific reporting from generic format explanations; and (5)~discovery manifests, consolidated corpora, structured feeds, and crawler policies fulfill distinct, complementary roles. We conclude with an enterprise blueprint combining single-source generation, parity gating, semantic HTML hygiene, and verifiable agent instructions.
         \par\vspace{4pt}
-        \noindent\textbf{\color{darkblue}Keywords:} Machine-Readable Web, \texttt{llms.txt}, Agent Discovery, JSON Feed, \texttt{robots.txt}, \texttt{SKILL.md}, LLM Evaluation, Semiotic Efficiency.
+        \noindent\textbf{\color{darkblue}Keywords:} Agent-Readable Web, Machine-Readable Web, \texttt{llms.txt}, Agent Discovery, JSON Feed, \texttt{robots.txt}, \texttt{SKILL.md}, LLM Evaluation, Semiotic Efficiency.
     \end{quote}
     \vspace{2pt}
     \noindent\color{lightgray}\rule{\linewidth}{0.5pt}\color{black}
@@ -267,7 +267,7 @@ This working draft reflects a qualitative, consumer-interface evaluation ($N=24$
 %%% SECTION 8 %%%
 \section{Conclusion \& Disclosures}
 
-Engineering a machine-readable web requires more than dropping an \code{llms.txt} file at a site root. Our production testbed on \cpath{www.bitsmasher.net} and Fall~2026 multi-platform evaluation show that while structured manifests, consolidated corpora, JSON feeds, and crawler policies measurably clarify site intent when retrieved, real-world LLM behavior remains bounded by retrieval access and epistemic calibration. Pairing parity-gated discovery surfaces with clean semantic HTML and human-reviewed deployment gates offers a practical, resilient path toward agent-ready enterprise documentation.
+Engineering an agent-readable web requires more than dropping an \code{llms.txt} file at a site root. Our production testbed on \cpath{www.bitsmasher.net} and Fall~2026 multi-platform evaluation show that while structured manifests, consolidated corpora, JSON feeds, and crawler policies measurably clarify site intent when retrieved, real-world LLM behavior remains bounded by retrieval access and epistemic calibration. Pairing parity-gated discovery surfaces with clean semantic HTML and human-reviewed deployment gates offers a practical, resilient path toward agent-ready enterprise documentation.
 
 \paragraph{Disclosures \& Institutional Affiliations.}
 A portion of the faculty sponsor's research infrastructure support is provided by Palo Alto Networks. The perspectives, architectures, and empirical interpretations presented in this draft are solely those of the authors and do not necessarily reflect official positions or policies of Palo Alto Networks or the University of Colorado Denver. All testbed queries were conducted against public endpoints on \cpath{www.bitsmasher.net} without collecting personally identifiable information.
