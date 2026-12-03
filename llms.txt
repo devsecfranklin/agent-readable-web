@@ -14,6 +14,19 @@
 - [Final Report DOCX](submissions/2026-12-02-final-report.docx): Original submitted Word document (December 2, 2026).
 - [Discovery Landscape DOCX](submissions/2026-10-23-discovery-landscape-v2.docx): Original Phase 1 Word submission (October 23, 2026).
 
+## Empirical Evaluation Traces
+- [Gemini Trace (`llms.txt`)](data/traces/llms-txt-gemini.md): Raw Gemini prompts, responses, and 3 follow-up turns on `bitsmasher.net/llms.txt`.
+- [ChatGPT Trace (`llms.txt`)](data/traces/llms-txt-chatgpt.md): Raw ChatGPT prompts, responses, and 3 follow-up turns on `bitsmasher.net/llms.txt`.
+- [Duck AI Trace (`llms.txt`)](data/traces/llms-txt-duckai.md): Raw Duck AI prompt and response on `bitsmasher.net/llms.txt`.
+- [Consolidated Corpus Trace (`llms-full.txt`)](data/traces/llms-full-txt.md): Raw evaluation prompts/responses for `bitsmasher.net/llms-full.txt`.
+- [JSON Feed Trace (`index.json`)](data/traces/index-json.md): Raw evaluation prompts/responses for `bitsmasher.net/index.json`.
+- [Crawler Policy Trace (`robots.txt`)](data/traces/robots-txt.md): Raw evaluation prompts/responses for `bitsmasher.net/robots.txt`.
+
+## Proposals & Planning
+- [Research Assistant Work Plan](docs/work-plan.md): Original 10-hour Fall 2026 mentored research contract and deliverables plan.
+- [Chrome Modern Web Guidance v1 Comparison](docs/chrome-modern-web-guidance-comparison.md): Comparative analysis of upstream code-generation guidance vs. downstream discovery manifests.
+- [Default Scaffolding Proposal](docs/default-scaffolding-proposal.md): Architectural proposal for default machine-readable content scaffolding at scale.
+
 ## Presentations & Demo Scripts
 - [Slide Deck PDF](slides/agent-readable-web.pdf): *Engineering the Agent-Readable Web* (7-slide Beamer presentation).
 - [Slide Deck LaTeX Source](slides/agent-readable-web.tex): Beamer source for the presentation.
