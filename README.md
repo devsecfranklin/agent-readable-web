@@ -1,103 +1,93 @@
 # Machine-Readable Content & LLM Evaluation
 
-**Researcher:** Nathan Wintroub  
-**Email:** nathan.wintroub@ucdenver.edu  
+**Researcher:** Nathan Wintroub (`nathan.wintroub@ucdenver.edu`)  
 **Faculty Sponsor:** Franklin Diaz, Adjunct Faculty — Information Systems, CU Denver Business School (BUS 6204)  
 **Course:** ISMG Applied AI / Information Systems (BUS 6204)  
+**Term:** Fall 2026  
 
 ---
 
 ## Overview
 
-This project investigates the **human-machine interface gap**: how commercial LLMs consume, interpret, and extract value from enterprise research documentation — and whether structured discovery artifacts (`llms.txt`, machine-readable manifests, agent instruction patterns) measurably improve comprehension efficiency.
+This project investigates the **human-machine interface gap**: how commercial AI platforms consume, interpret, and verify machine-readable discovery artifacts published on a real-world technical site — and how differences in live file access, structured feeds, and crawler policies affect answer accuracy.
 
-The broader theoretical motivation stems from ideas around **pasigraphy** and **semiotic efficiency** — using compact symbolic representations to trade information between humans and machines more rapidly than natural-language HTML parsing allows. This work is the practical bridge: building machine-friendly scaffolding for a real-world site and measuring whether LLMs actually benefit.
+The broader theoretical motivation stems from **pasigraphy** and **semiotic efficiency** — using compact, structured representations to exchange information between humans and machines more reliably than raw HTML parsing allows.
 
 ---
 
 ## Research Questions
 
-1. **Information Efficiency:** How much does structured metadata (summary, key facts, content type, boundaries) reduce token waste and hallucination compared to raw HTML parsing?
-2. **Document-Type Sensitivity:** Do dense technical documents benefit more from scaffolding than high-level index pages — or vice versa?
-3. **Model Variance:** Are some LLMs more amenable to structured inputs than others?
-4. **Enterprise Applicability:** What concrete steps should an organization take to make its internal knowledge base agent-ready?
+1. **Information Efficiency:** How do structured discovery files (`llms.txt`, `llms-full.txt`, `index.json`, `robots.txt`) help AI systems understand a website's purpose and contents?
+2. **Retrieval & Verification:** How do AI platforms behave when they can versus cannot directly retrieve and verify a target file?
+3. **Platform Variance:** How do consumer AI platforms differ in technical depth, specificity, and epistemic caution when given identical prompts?
+4. **Enterprise Applicability:** What architectural patterns make an organization's web documentation and knowledge base agent-ready?
 
 ---
 
-## Testbed
+## Testbed & Evaluated Artifacts
 
-**Site:** [bitsmasher.net](https://www.bitsmasher.net) — a live research archive with ~60 blog posts spanning infrastructure, security, networking, cryptography, agent protocols, and lab operations (Aug 2026–Oct 2026).
+**Site:** [bitsmasher.net](https://www.bitsmasher.net) — a live technical research archive spanning infrastructure, security, networking, cryptography, agent protocols, and lab operations.
 
-### Reference Artifacts
+### Discovery Files Evaluated
 
-| # | Artifact | Live URL |
-|---|----------|----------|
-| 1 | Machine Catalog — `index.json` structured manifest | https://www.bitsmasher.net/research/index.json |
-| 2 | Human-Facing Surface — rendered research index | https://www.bitsmasher.net/research/ |
-| 3 | Agent Instruction Pattern — SKILL.md boundary rules | https://www.bitsmasher.net/skills/agent-discovery/SKILL.md |
+| # | File | Purpose | Live URL |
+|---|------|---------|----------|
+| 1 | `llms.txt` | Curated site overview and discovery guide for LLMs | https://www.bitsmasher.net/llms.txt |
+| 2 | `llms-full.txt` | Consolidated full-text documentation feed | https://www.bitsmasher.net/llms-full.txt |
+| 3 | `index.json` | Machine-readable structured research catalog | https://www.bitsmasher.net/research/index.json |
+| 4 | `robots.txt` | Automated crawler access rules and sitemap pointer | https://www.bitsmasher.net/robots.txt |
 
-### Key Blog Posts Evaluated
-
-- [Infrastructure Patching & Network Reconvergence](https://www.bitsmasher.net/research/blog/2026-09-21-infrastructure-patching-and-network-reconvergence.html)
-- [Cold Storage Replication & KDC Trust Path](https://www.bitsmasher.net/research/blog/2026-09-25-cold-storage-replication-and-kdc-trust-path.html)
-
----
-
-## Evaluation Models
-
-| # | Provider | Model / Version | API Endpoint Type |
-|---|----------|-----------------|--------------------|
-| 1 | OpenAI | gpt-4o | REST API |
-| 2 | Google | Gemini Pro | REST API |
-| 3 | Anthropic | Claude 3.5 Sonnet | REST API |
-
-### Test Conditions (per page × model)
-
-| Condition | Input | Purpose |
-|-----------|-------|---------|
-| **Baseline** | URL only (or raw HTML text) | Measure unassisted comprehension |
-| **Structured** | `llms.txt` entry + same prompt | Measure scaffolding benefit |
+Additional reference artifacts surveyed in the discovery landscape phase:
+- Human-facing research index: https://www.bitsmasher.net/research/
+- Skills JSON feed: https://www.bitsmasher.net/research/skills/index.json
+- Agent instruction pattern (`SKILL.md`): https://www.bitsmasher.net/skills/agent-discovery/SKILL.md
 
 ---
 
-## Directory Structure
+## Completed Evaluation
 
-```
+- **Platforms Tested:** Duck AI, ChatGPT, and Gemini
+- **Protocol:** Two standardized questions asked for each of the 4 discovery files across all 3 platforms (**24 prompts total**):
+  1. *"What does this file tell me about the website that I found it on?"*
+  2. *"How does this information help an AI or LLM understand more about the website?"*
+
+### Summary of Key Findings
+
+- **Same prompt, different depth:** Duck AI remained high-level and cautious, ChatGPT balanced website-specific evidence with readability, and Gemini offered the deepest technical framing (e.g., RAG, token efficiency, publishing pipelines).
+- **Detail ≠ verified accuracy:** Higher technical verbosity sometimes outpaced what a model actually verified on the live site; acknowledging unverified claims proved critical.
+- **Complementary file roles:** `llms.txt` (discovery), `llms-full.txt` (consolidated content), `index.json` (structured metadata), and `robots.txt` (crawler policy) solve distinct parts of the agent discovery chain.
+- **Retrieval gates answer quality:** Platforms unable to fetch a live file fell back to generic explanations of what the format *typically* contains rather than what Bitsmasher's file actually contained.
+
+Read the full write-ups:
+- **[Final Report](report/final-report.md)** — Empirical comparison of Duck AI, ChatGPT, and Gemini across all 4 files
+- **[Discovery Landscape & Pattern Notes](report/discovery-landscape-notes.md)** — Phase 1 survey of `llms.txt`, `agents.txt`, HERALD, Evil Martians `llms-visibility`, and June
+
+---
+
+## Repository Structure
+
+```text
 machine-web/
-├── README.md                              # This file — project overview
-├── HONORS_RESEARCH_TEMPLATE.md            # Submission template (methodology, metrics, semantic analysis)
-└── images/                                # Screenshots, diagrams, evaluation visuals
+├── README.md                                  # Project overview, methodology, and findings summary
+├── report/
+│   ├── final-report.md                        # Markdown export of the Dec 2026 final honors report
+│   └── discovery-landscape-notes.md           # Markdown export of the Oct 2026 discovery pattern survey
+├── assets/
+│   └── images/                                # Figures extracted from the discovery landscape document
+├── submissions/
+│   ├── 2026-10-23-discovery-landscape-v2.docx # Original Phase 1 Word submission
+│   └── 2026-12-02-final-report.docx           # Original final report Word submission
+└── archive/
+    └── templates/
+        ├── results-template-fall26.md         # Tailored Fall 2026 4-phase results template
+        └── honors-research-template-v1.md     # Earlier v1 honors research template
 ```
 
-### Artifact Sources (external to this repo)
+### External Reference
 
-| Artifact | Path / URL |
-|----------|------------|
-| Research Work Plan | `/mnt/snowy/home/franklin/Documents/scratch/research/work-plan-comprehensive.md` |
-| Applied Research Brief | `Applied Research Brief_ Enterprise Machine-Readable Content & LLM Evaluation (Nathan Wintroub).pdf` |
-| Shared Project Doc | [Google Docs link](https://docs.google.com/document/d/1lfYRAgsBpioojagVj68x8oDXxkwFCYtIpVKgzhn9vSE/edit?usp=sharing) |
+- **Shared Project Doc:** [Google Docs](https://docs.google.com/document/d/1lfYRAgsBpioojagVj68x8oDXxkwFCYtIpVKgzhn9vSE/edit?usp=sharing)
 
 ---
-
-## Phases
-
-### Phase 1 — Discovery Orientation (~2h)
-Observe and document what each reference artifact reveals (and hides): machine catalog, human-facing surface, agent instruction pattern. Compare noise levels and extractability across formats.
-
-### Phase 2 — Author `llms.txt` Entries (~4h)
-Create 3 structured discovery entries using the schema: canonical URL, summary, content type, key facts, relevant/not-relevant roles. One high-level page + two dense technical pages for contrast.
-
-### Phase 3 — Multi-Model Evaluation (~5h)
-Run 9 evaluations (3 models × 3 pages), each with baseline and structured conditions. Score on a 1–5 scale across accuracy, reasoning depth, and hallucination rate.
-
-### Phase 4 — Synthesis & Brief (~2h)
-Produce a 1-page executive brief answering: information efficiency takeaways, document-type impact analysis, and enterprise recommendations for agent-ready knowledge bases.
-
----
-
-## Timeline
-
-~13–14 hours total over approximately 2–3 weeks.
 
 ## Contact
 
