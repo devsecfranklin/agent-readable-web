@@ -13,7 +13,7 @@
         {\LARGE\bfseries \papertitle\par}\vspace{9pt}
         {\normalsize\bfseries Franklin E. Diaz\textsuperscript{1,2}\,[Principal Investigator]\, \,and\, Nathan Wintroub\textsuperscript{1}\,[Researcher]}\\[4pt]
         {\small \textsuperscript{1}Business School, Information Systems, University of Colorado Denver (Office: BUS 6204) \quad $\cdot$ \quad \textsuperscript{2}Bitsmasher Lab}\\[2pt]
-        {\footnotesize\color{medgray} Faculty Sponsor: \href{mailto:franklin.diaz@ucdenver.edu}{franklin.diaz@ucdenver.edu} \,|\, \href{mailto:franklin@bitsmasher.net}{franklin@bitsmasher.net} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0000-0003-4586-8500}{0000-0003-4586-8500}}\\[2pt]
+        {\footnotesize\color{medgray} Principal Investigator: \href{mailto:franklin.diaz@ucdenver.edu}{franklin.diaz@ucdenver.edu} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0000-0003-4586-8500}{0000-0003-4586-8500}}\\[2pt]
         {\footnotesize\color{medgray} Researcher: \href{mailto:nathan.wintroub@ucdenver.edu}{nathan.wintroub@ucdenver.edu} \quad $\cdot$ \quad Date: December 2, 2026 \quad $\cdot$ \quad Status: Working Draft (v0.1) \quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.24785754}{DOI: 10.5281/zenodo.24785754} \quad $\cdot$ \quad \href{https://github.com/devsecfranklin/agent-readable-web}{github.com/devsecfranklin/agent-readable-web}}
     \end{center}
     \vspace{4pt}
@@ -60,7 +60,7 @@ Recent community proposals and production engineering efforts converge around se
     \item \textbf{Unified Generation \& Verifiable Chains:} Projects such as HERALD~\cite{herald} generate \code{robots.txt}, \code{sitemap.xml}, \code{llms.txt}, and \code{agents.txt} from one configuration to prevent drift, while June~\cite{june_llmstxt} links indexes, clean page mirrors, and cryptographic verification digests so agents can validate downloaded instructions.
 \end{itemize}
 
-Crucially, production telemetry tempers naive optimism about standalone Markdown files. Evil Martians' \code{llms-visibility} analysis~\cite{evilmartians_llms_visibility} found that a large share of automated LLM traffic (notably consumer browsing agents) still fetches rendered HTML rather than requesting \code{/llms.txt} or \code{.md} alternates by default. Similarly, Google's \code{web.dev} guidance~\cite{google_webdev_agents} emphasizes semantic HTML, accessible names and roles, and stable DOM landmarks for agents navigating through accessibility trees. Meanwhile, Chrome's Modern Web Guidance~v1~\cite{walton2026mwg} addresses the complementary \emph{upstream} problem---guiding code-generation agents to produce modern web code---whereas \code{llms.txt} and structured feeds target \emph{downstream} content comprehension. Enterprises therefore require a layered strategy: clean semantic HTML for universal compatibility paired with structured discovery manifests for high-efficiency agentic ingestion.
+Crucially, production telemetry tempers naive optimism about standalone Markdown files. Evil Martians' \code{llms-visibility} analysis~\cite{evilmartians_llms_visibility} found that a large share of automated LLM traffic (notably consumer browsing agents) still fetches rendered HTML rather than requesting \code{/llms.txt} or \code{.md} alternates by default. As synthesized in our Phase~1 landscape survey (\cpath{report/discovery-landscape-notes.md}), each format solves a distinct layer of the discovery stack: JSON feeds and \code{llms.txt} help an agent locate and understand content; \code{SKILL.md} teaches repeatable task workflows; \code{AGENTS.md} establishes repository-level governance guardrails; and semantic HTML with structured metadata helps agents interpret individual pages. Similarly, Google's \code{web.dev} guidance~\cite{google_webdev_agents} emphasizes semantic HTML, accessible names and roles, and stable DOM landmarks for agents navigating through accessibility trees. Meanwhile, Chrome's Modern Web Guidance~v1~\cite{walton2026mwg} addresses the complementary \emph{upstream} problem---guiding code-generation agents to produce modern web code---whereas \code{llms.txt} and structured feeds target \emph{downstream} content comprehension. Enterprises therefore require a layered strategy: clean semantic HTML for universal compatibility paired with structured discovery manifests for high-efficiency agentic ingestion.
 
 %%% SECTION 3 %%%
 \section{Testbed Architecture: \texttt{bitsmasher.net}}
@@ -184,7 +184,7 @@ For every $(\text{platform}, \text{file})$ pair, the evaluator posed two identic
     \item \textbf{Prompt 2 (Agent Utility):} \emph{``How does this information help an AI or LLM understand more about the website?''}
 \end{itemize}
 
-Holding both questions constant across all platforms isolated differences in live file retrieval, factual grounding, technical framing, and epistemic honesty. Responses were evaluated qualitatively across five dimensions: level of detail, technical depth, website-specific examples, ability to verify actual file contents, and clarity in explaining AI benefits.
+Holding both questions constant across all platforms isolated differences in live file retrieval, factual grounding, technical framing, and epistemic honesty. Follow-up probes further examined how each platform justified the design rationale of a file and how it behaved when live URLs were inaccessible. Responses were evaluated qualitatively across five dimensions: level of detail, technical depth, website-specific examples, ability to verify actual file contents, and clarity in explaining AI benefits. Verbatim prompt/response transcripts are archived in \cpath{data/traces/} alongside the standalone evaluation report (\cpath{report/final-report.md}).
 
 %%% SECTION 5 %%%
 \section{Empirical Results \& Cross-Platform Analysis}
@@ -230,6 +230,30 @@ Primary observed limitation & Could not fetch live contents & Occasional unclear
 Across all four files, \textbf{verbosity did not correlate monotonically with verified accuracy}. Duck~AI produced the least site-specific detail but demonstrated the highest epistemic discipline by consistently flagging what it could not verify. Gemini produced the richest systems-level vocabulary (RAG pipelines, token efficiency, automated publishing) but occasionally overclaimed unverified architectural properties. ChatGPT struck the most practical middle ground, though it still exhibited minor verification ambiguity and once conflated \code{llms.txt} with \code{llms-full.txt} during a follow-up prompt.
 \end{findingbox}
 
+\subsection{Repository Dogfooding: Quantitative Benchmark}
+
+To validate whether the same discovery friction applies to software and research repositories, we applied our discovery triad (\code{llms.txt}, \code{llms-full.txt}, \code{index.json}, \code{.well-known/agent.json}, \code{robots.txt}, and a repository-level \code{AGENTS.md} governance contract) to this project's own GitHub repository (\cpath{github.com/devsecfranklin/agent-readable-web}). We then executed a controlled A/B probe using a local \code{qwen2.5-coder:latest} instance ($\text{temperature}=0.0$, $32\text{K}$ context) asking the model to identify (1)~the research questions, (2)~completed deliverables, and (3)~immutable or off-limits files.
+
+\begin{table}[t]
+\centering
+\caption{Repository dogfooding benchmark (\code{qwen2.5-coder:latest}): unassisted GitHub HTML vs.\ structured manifests (\code{llms.txt} + \code{AGENTS.md}).}
+\label{tab:dogfood}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Xrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Raw HTML} & \textbf{Manifests} \\
+\midrule
+Raw payload (chars) & $266{,}086$ (trunc.\ $24\text{K}$) & $6{,}349$ \\
+Prompt tokens & $6{,}878$ & $1{,}685$ \\
+Output tokens & $174$ & $224$ \\
+Wall-clock latency & $20.88\,\text{s}$ & $2.49\,\text{s}$ \\
+Deliverables \& rules found & No & Yes \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+As summarized in Table~\ref{tab:dogfood} (full trace in \cpath{data/traces/repo-self-test.md}), raw GitHub HTML ($266{,}086$~characters) buried repository metadata beneath navigation chrome; even truncated to $24{,}000$~characters ($6{,}878$ prompt tokens, $20.88\,\text{s}$), the model could not identify any deliverables or governance boundaries. Supplying \code{llms.txt} and \code{AGENTS.md} reduced prompt tokens by $75.5\%$ ($4.08\times$ fewer tokens) and wall-clock latency by $88.1\%$ ($8.39\times$ faster) while accurately surfacing both deliverables and immutable archive rules.
+
 %%% SECTION 6 %%%
 \section{Discussion \& Enterprise Recommendations}
 
@@ -254,13 +278,17 @@ Organizations preparing internal knowledge bases or public technical portals for
     \item \textbf{Make agent instructions explicit and verifiable:} Publish task-specific \code{SKILL.md} runbooks with clear verification commands and, where security-sensitive, SHA-256 digests so consuming agents can validate instruction integrity~\cite{june_llmstxt}.
 \end{enumerate}
 
+\subsection{Security Considerations: Indirect Prompt Injection}
+
+Because \code{llms.txt}, \code{llms-full.txt}, and \code{SKILL.md} are untrusted external inputs retrieved at runtime, they introduce an \textbf{indirect prompt injection} surface: a malicious or compromised host can embed deceptive directives, hidden tool-invocation instructions, or spoofed capability claims inside machine-readable manifests. Consuming agent frameworks should enforce three defenses: (1)~treat \code{llms.txt} strictly as an untrusted content index rather than an authoritative control channel; (2)~bind agent execution to explicit governance contracts (such as \code{AGENTS.md}) that enforce read-only defaults and require human confirmation before state-changing or external actions; and (3)~verify downloaded \code{SKILL.md} runbooks against pinned SHA-256 digests~\cite{june_llmstxt} before execution.
+
 %%% SECTION 7 %%%
 \section{Limitations \& Future Work}
 
-This working draft reflects a qualitative, consumer-interface evaluation ($N=24$ prompts) rather than a programmatic API benchmark. Several extensions are planned for the next revision:
+This working draft reflects a qualitative, consumer-interface evaluation ($N=24$ prompts) on English-language endpoints and prompts rather than a multilingual or programmatic multi-cloud API benchmark. Several extensions are planned for the next revision:
 \begin{itemize}
-    \item \textbf{Controlled API Harness:} Instrumenting REST API calls across OpenAI, Anthropic, and Google endpoints to capture quantitative input/output token reductions, latency percentiles (P50/P95), and controlled A/B comprehension scores (raw HTML vs.\ \code{llms.txt} scaffolding).
-    \item \textbf{Upstream vs.\ Downstream Comparison:} Extending our comparative analysis to Chrome Modern Web Guidance~v1~\cite{walton2026mwg} to formalize how upstream code-generation guidance complements downstream discovery manifests.
+    \item \textbf{Multi-Provider Cloud API Harness:} Building on our local repository dogfooding benchmark (Table~\ref{tab:dogfood}), instrumenting REST API calls across OpenAI, Anthropic, and Google endpoints to capture cross-provider token reductions and latency percentiles (P50/P95) at scale.
+    \item \textbf{Upstream vs.\ Downstream Comparison:} Extending our comparative analysis to Chrome Modern Web Guidance~v1~\cite{walton2026mwg} and \cpath{docs/chrome-modern-web-guidance-comparison.md} to formalize how upstream code-generation guidance complements downstream discovery manifests.
     \item \textbf{Automated Audit Hygiene:} Resolving minor production drift identified during our repository audit (such as harmonizing duplicate \code{agent-discovery/SKILL.md} endpoints and validating Markdown code fences automatically in CI).
 \end{itemize}
 
@@ -269,8 +297,18 @@ This working draft reflects a qualitative, consumer-interface evaluation ($N=24$
 
 Engineering an agent-readable web requires more than dropping an \code{llms.txt} file at a site root. Our production testbed on \cpath{www.bitsmasher.net} and Fall~2026 multi-platform evaluation show that while structured manifests, consolidated corpora, JSON feeds, and crawler policies measurably clarify site intent when retrieved, real-world LLM behavior remains bounded by retrieval access and epistemic calibration. Pairing parity-gated discovery surfaces with clean semantic HTML and human-reviewed deployment gates offers a practical, resilient path toward agent-ready enterprise documentation.
 
-\paragraph{Disclosures \& Institutional Affiliations.}
-A portion of the faculty sponsor's research infrastructure support is provided by Palo Alto Networks. The perspectives, architectures, and empirical interpretations presented in this draft are solely those of the authors and do not necessarily reflect official positions or policies of Palo Alto Networks or the University of Colorado Denver. All testbed queries were conducted against public endpoints on \cpath{www.bitsmasher.net} without collecting personally identifiable information.
+%%% SECTION 9 %%%
+\section{Funding Disclosure, Institutional Affiliation \& Compliance}
+
+{\footnotesize
+\begin{itemize}[itemsep=1.5pt, topsep=2pt]
+    \item \textbf{Institutional Affiliation:} This research is conducted by Principal Investigator \textbf{Franklin E.~Diaz}, Adjunct Faculty in Information Systems, Business School, \textbf{University of Colorado Denver} (Office: BUS~6204; ORCID: \href{https://orcid.org/0000-0003-4586-8500}{\code{0000-0003-4586-8500}}), and Researcher \textbf{Nathan Wintroub} (\href{mailto:nathan.wintroub@ucdenver.edu}{\code{nathan.wintroub@ucdenver.edu}}), in collaboration with \textbf{Bitsmasher Lab}.
+    \item \textbf{Funding Status \& Federal Grant Compliance:} The testbed infrastructure (\cpath{www.bitsmasher.net}), empirical evaluations, and repository artifacts documented in this working draft were \textbf{independently self-funded} on private on-premises laboratory equipment; \textbf{no direct federal grant funds were expended} in the production of this draft. This work informs ongoing federal and institutional sponsored-project proposals routed through the \textbf{University of Colorado Denver Office of Grants and Contracts (OGC)} and \textbf{Research Development Office (RDO)} (including National Science Foundation Secure and Trustworthy Cyberspace [NSF SaTC] and cloud research credit programs). In accordance with \textbf{2~CFR Part~200} and \textbf{NSF Proposal \& Award Policies \& Procedures Guide (PAPPG)} requirements, any subsequent phases, derivative publications, or benchmark evaluations supported by federal awards or shared federally subsidized HPC infrastructure will explicitly cite all applicable federal award numbers.
+    \item \textbf{Federal Disclaimer:} \emph{Any opinions, findings, and conclusions or recommendations expressed in this material are those of the authors and do not necessarily reflect the views of the University of Colorado Denver, the National Science Foundation, or any other funding agency.}
+    \item \textbf{Conflict of Interest (COI) Disclosure:} The Principal Investigator maintains current institutional Conflict of Interest disclosures through the University of Colorado electronic Research Administration (\cpath{era.cu.edu}) system and completed CU Denver OGC sponsored-projects compliance training. This work represents independent academic and laboratory research distinct from commercial employment affiliations. All testbed queries were conducted against public endpoints on \cpath{www.bitsmasher.net} and \cpath{github.com/devsecfranklin/agent-readable-web} without collecting personally identifiable information.
+    \item \textbf{Use of Generative AI and AI-Assisted Tools:} During the preparation of this manuscript and its supporting engineering artifacts, the authors used Google Gemini models (via Google Antigravity) and local Ollama/OpenClaw agent tooling to assist with \LaTeX\ build scaffolding, repository manifest generation, script drafting, and editorial polishing, alongside the evaluated commercial and local models (Duck~AI, ChatGPT, Gemini, and \code{qwen2.5-coder:latest}). All architectural decisions, empirical measurements, citations, and analytical claims were independently reviewed, verified, and approved by the human authors, who assume sole responsibility for the accuracy and integrity of this work.
+\end{itemize}
+}
 
 \balance
 {\raggedright

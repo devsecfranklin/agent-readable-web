@@ -1,0 +1,309 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Agent-Readable Web: Machine-Readable Content & Empirical LLM Discovery Evaluation",
+  "home_page_url": "https://github.com/devsecfranklin/agent-readable-web",
+  "feed_url": "https://raw.githubusercontent.com/devsecfranklin/agent-readable-web/main/index.json",
+  "description": "Empirical evaluation of machine-readable web discovery artifacts (llms.txt, llms-full.txt, index.json, robots.txt, SKILL.md) across Duck AI, ChatGPT, and Gemini.",
+  "authors": [
+    {
+      "name": "Franklin E. Diaz",
+      "url": "https://orcid.org/0000-0003-4586-8500"
+    },
+    {
+      "name": "Nathan Wintroub",
+      "url": "mailto:nathan.wintroub@ucdenver.edu"
+    }
+  ],
+  "totalItems": 17,
+  "lastUpdated": "2026-12-03T00:00:00Z",
+  "items": [
+    {
+      "id": "agent-readable-web-whitepaper",
+      "url": "paper/agent-readable-web-whitepaper.pdf",
+      "title": "Engineering the Agent-Readable Web (Working Draft v0.1)",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Co-authored technical white paper synthesizing the bitsmasher.net discovery architecture, 24-prompt cross-platform LLM evaluation, and enterprise agent-readiness blueprint.",
+      "keywords": [
+        "agent-readable-web",
+        "llms-txt",
+        "json-feed",
+        "skill-md",
+        "llm-evaluation",
+        "semiotic-efficiency"
+      ],
+      "tags": [
+        "whitepaper",
+        "llms.txt",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "final-report",
+      "url": "report/final-report.md",
+      "title": "Fall 2026 Honors Research Project \u2014 Final Report",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Standalone empirical comparison of Duck AI, ChatGPT, and Gemini across llms.txt, llms-full.txt, index.json, and robots.txt using 24 standardized prompts.",
+      "keywords": [
+        "duck-ai",
+        "chatgpt",
+        "gemini",
+        "empirical-evaluation",
+        "retrieval"
+      ],
+      "tags": [
+        "report",
+        "empirical",
+        "bus-6204"
+      ]
+    },
+    {
+      "id": "discovery-landscape-notes",
+      "url": "report/discovery-landscape-notes.md",
+      "title": "Machine-Readable Discovery Landscape & Pattern Notes",
+      "date_published": "2026-10-23T00:00:00Z",
+      "summary": "Phase 1 ecosystem survey comparing bitsmasher.net discovery paths with llms.txt, agents.txt, HERALD, Evil Martians llms-visibility, and June.",
+      "keywords": [
+        "agents-txt",
+        "herald",
+        "llms-visibility",
+        "june",
+        "discovery-patterns"
+      ],
+      "tags": [
+        "landscape",
+        "standards",
+        "phase-1"
+      ]
+    },
+    {
+      "id": "agent-discovery-skill",
+      "url": "SKILL.md",
+      "title": "Agent Discovery & Machine Readability Engineering (SKILL.md)",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Reusable agent runbook specifying discovery architecture, DOM/schema standards, edge serving contracts, and curl verification loops.",
+      "keywords": [
+        "skill-md",
+        "audit",
+        "edge-headers",
+        "dom-standards"
+      ],
+      "tags": [
+        "skill",
+        "verification",
+        "runbook"
+      ]
+    },
+    {
+      "id": "presentation-slides",
+      "url": "slides/agent-readable-web.pdf",
+      "title": "Engineering the Agent-Readable Web (Slide Deck)",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "7-slide Beamer presentation summarizing the human-machine interface gap, discovery triad, and empirical platform findings.",
+      "keywords": [
+        "slides",
+        "beamer",
+        "presentation"
+      ],
+      "tags": [
+        "slides",
+        "presentation"
+      ]
+    },
+    {
+      "id": "live-demo-script",
+      "url": "slides/SCRIPT.md",
+      "title": "Live Demo Script: Autonomous Site Discovery (Wonderland to bitsmasher.net)",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Three-step live demonstration comparing unstructured baseline crawling against agentic discovery via agent.json, llms.txt, and SKILL.md.",
+      "keywords": [
+        "demo",
+        "wonderland",
+        "bitsmasher",
+        "zero-crawl"
+      ],
+      "tags": [
+        "demo",
+        "script"
+      ]
+    },
+    {
+      "id": "trace-llms-txt-gemini",
+      "url": "data/traces/llms-txt-gemini.md",
+      "title": "Empirical Trace: Gemini on llms.txt",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Verbatim Gemini prompts, responses, and 3 follow-up turns evaluating bitsmasher.net/llms.txt (archived from Nate-win4/Honors-Project#5).",
+      "keywords": [
+        "gemini",
+        "llms-txt",
+        "trace"
+      ],
+      "tags": [
+        "trace",
+        "empirical",
+        "gemini"
+      ]
+    },
+    {
+      "id": "trace-llms-txt-chatgpt",
+      "url": "data/traces/llms-txt-chatgpt.md",
+      "title": "Empirical Trace: ChatGPT on llms.txt",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Verbatim ChatGPT prompts, responses, and 3 follow-up turns evaluating bitsmasher.net/llms.txt (archived from Nate-win4/Honors-Project#6).",
+      "keywords": [
+        "chatgpt",
+        "llms-txt",
+        "trace"
+      ],
+      "tags": [
+        "trace",
+        "empirical",
+        "chatgpt"
+      ]
+    },
+    {
+      "id": "trace-llms-txt-duckai",
+      "url": "data/traces/llms-txt-duckai.md",
+      "title": "Empirical Trace: Duck AI on llms.txt",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Verbatim Duck AI prompt and response evaluating bitsmasher.net/llms.txt (archived from Nate-win4/Honors-Project#7).",
+      "keywords": [
+        "duck-ai",
+        "llms-txt",
+        "trace"
+      ],
+      "tags": [
+        "trace",
+        "empirical",
+        "duck-ai"
+      ]
+    },
+    {
+      "id": "trace-llms-full-txt",
+      "url": "data/traces/llms-full-txt.md",
+      "title": "Empirical Trace: llms-full.txt",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Verbatim evaluation prompts and responses for bitsmasher.net/llms-full.txt (archived from Nate-win4/Honors-Project#8).",
+      "keywords": [
+        "llms-full-txt",
+        "trace"
+      ],
+      "tags": [
+        "trace",
+        "empirical"
+      ]
+    },
+    {
+      "id": "trace-index-json",
+      "url": "data/traces/index-json.md",
+      "title": "Empirical Trace: index.json",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Verbatim evaluation prompts and responses for bitsmasher.net/index.json (archived from Nate-win4/Honors-Project#9).",
+      "keywords": [
+        "index-json",
+        "trace"
+      ],
+      "tags": [
+        "trace",
+        "empirical"
+      ]
+    },
+    {
+      "id": "trace-robots-txt",
+      "url": "data/traces/robots-txt.md",
+      "title": "Empirical Trace: robots.txt",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Verbatim evaluation prompts and responses for bitsmasher.net/robots.txt (archived from Nate-win4/Honors-Project#10).",
+      "keywords": [
+        "robots-txt",
+        "trace"
+      ],
+      "tags": [
+        "trace",
+        "empirical"
+      ]
+    },
+    {
+      "id": "doc-work-plan",
+      "url": "docs/work-plan.md",
+      "title": "Research Assistant Work Plan: Web Readability & LLM Interaction Traces",
+      "date_published": "2026-10-01T00:00:00Z",
+      "summary": "Original 10-hour Fall 2026 mentored research contract and deliverables plan (archived from Nate-win4/Honors-Project#1).",
+      "keywords": [
+        "work-plan",
+        "honors-project",
+        "bus-6204"
+      ],
+      "tags": [
+        "planning",
+        "provenance"
+      ]
+    },
+    {
+      "id": "doc-chrome-mwg-comparison",
+      "url": "docs/chrome-modern-web-guidance-comparison.md",
+      "title": "Comparative Analysis: Chrome Modern Web Guidance v1 vs. Our Machine Readability Research",
+      "date_published": "2026-11-10T00:00:00Z",
+      "summary": "Comparative analysis of upstream code-generation guidance vs. downstream discovery manifests (archived from Nate-win4/Honors-Project#3).",
+      "keywords": [
+        "chrome-mwg",
+        "upstream",
+        "downstream"
+      ],
+      "tags": [
+        "proposal",
+        "comparison"
+      ]
+    },
+    {
+      "id": "doc-default-scaffolding",
+      "url": "docs/default-scaffolding-proposal.md",
+      "title": "Proposal: Default Scaffolding for Machine-Readable Content at Scale",
+      "date_published": "2026-11-15T00:00:00Z",
+      "summary": "Architectural proposal for default machine-readable content scaffolding at scale (archived from Nate-win4/Honors-Project#4).",
+      "keywords": [
+        "scaffolding",
+        "enterprise",
+        "proposal"
+      ],
+      "tags": [
+        "proposal",
+        "architecture"
+      ]
+    },
+    {
+      "id": "agents-md",
+      "url": "AGENTS.md",
+      "title": "AGENTS.md \u2014 Repository Governance Contract",
+      "date_published": "2026-12-03T00:00:00Z",
+      "summary": "Coding- and research-agent guardrails defining semantic boundaries, immutable archives, manifest parity, and non-destructive rules.",
+      "keywords": [
+        "agents-md",
+        "governance",
+        "guardrails"
+      ],
+      "tags": [
+        "governance",
+        "policy"
+      ]
+    },
+    {
+      "id": "trace-repo-self-test",
+      "url": "data/traces/repo-self-test.md",
+      "title": "Repository Self-Test: Unassisted HTML vs. Structured Manifests",
+      "date_published": "2026-12-03T00:00:00Z",
+      "summary": "Section 2.D dogfooding evaluation comparing unassisted GitHub HTML (6,878 prompt tokens, 20.88s) against llms.txt + AGENTS.md (1,685 prompt tokens, 2.49s) using qwen2.5-coder:latest.",
+      "keywords": [
+        "dogfooding",
+        "self-test",
+        "token-efficiency",
+        "llms-txt",
+        "agents-md"
+      ],
+      "tags": [
+        "trace",
+        "benchmark",
+        "self-test"
+      ]
+    }
+  ]
+}

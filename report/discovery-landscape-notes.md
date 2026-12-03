@@ -2,7 +2,7 @@
 
 > **Author:** Nathan Wintroub  
 > **Date:** October 19–23, 2026 (Phase 1 Background Research)  
-> **Original Submission:** [`submissions/2026-10-23-discovery-landscape-v2.docx`](../submissions/2026-10-23-discovery-landscape-v2.docx)
+> **Original Submission:** [`data/submissions/2026-10-23-discovery-landscape-v2.docx`](../data/submissions/2026-10-23-discovery-landscape-v2.docx)
 
 ---
 

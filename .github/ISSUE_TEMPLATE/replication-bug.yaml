@@ -1,0 +1,40 @@
+name: Replication, Build, or Benchmark Issue
+description: Report a problem reproducing the LaTeX build, machine manifests, or empirical benchmarks
+title: "[Replication]: "
+labels: ["bug"]
+assignees:
+  - devsecfranklin
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve reproducibility! Please share enough environment context so we can replicate the issue.
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which component encountered the issue?
+      options:
+        - LaTeX white paper build (paper/Makefile)
+        - Beamer slide deck build (slides/compile.sh)
+        - Machine manifests (llms.txt, llms-full.txt, index.json, .well-known/agent.json, robots.txt)
+        - Empirical traces / self-test (data/traces/)
+        - Documentation / AGENTS.md / SKILL.md / CITATION.cff
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS, TeX Live & Model/CLI Version
+      description: Target OS, TeX Live version, or Ollama / platform version (if applicable)
+      placeholder: ex. Ubuntu 24.04, TeX Live 2025, Ollama (qwen2.5-coder:latest)
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps to Reproduce & Logs
+      description: Describe the exact command run, expected behavior, and paste any error logs
+      placeholder: Paste commands, terminal output, or LaTeX/build logs here...
+    validations:
+      required: true

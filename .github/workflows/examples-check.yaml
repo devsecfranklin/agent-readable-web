@@ -1,0 +1,58 @@
+name: Machine Manifests & Parity Validation
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'llms.txt'
+      - 'llms-full.txt'
+      - 'index.json'
+      - '.well-known/agent.json'
+      - 'robots.txt'
+      - 'CITATION.cff'
+      - '.github/workflows/examples-check.yaml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'llms.txt'
+      - 'llms-full.txt'
+      - 'index.json'
+      - '.well-known/agent.json'
+      - 'robots.txt'
+      - 'CITATION.cff'
+      - '.github/workflows/examples-check.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Validate JSON manifests and local link parity
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib, re
+
+          root = pathlib.Path(".")
+          for json_file in ["index.json", ".well-known/agent.json", "CITATION.cff"]:
+              data = json.loads((root / json_file).read_text(encoding="utf-8"))
+              print(f"JSON OK: {json_file}")
+
+          idx = json.loads((root / "index.json").read_text(encoding="utf-8"))
+          for item in idx.get("items", []):
+              url = item.get("url", "")
+              if url and not url.startswith(("http://", "https://")):
+                  assert (root / url).exists(), f"index.json missing target: {url}"
+          print(f"index.json parity OK ({len(idx.get('items', []))} items)")
+
+          llms = (root / "llms.txt").read_text(encoding="utf-8")
+          for match in re.findall(r'\]\(([^)]+)\)', llms):
+              if not match.startswith(("http://", "https://", "#")):
+                  assert (root / match).exists(), f"llms.txt missing target: {match}"
+          print("llms.txt parity OK")
+          EOF

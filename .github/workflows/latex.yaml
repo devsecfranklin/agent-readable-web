@@ -1,0 +1,67 @@
+name: Build LaTeX White Paper & Slides
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'paper/**/*.tex'
+      - 'paper/**/*.bib'
+      - 'paper/Makefile'
+      - 'slides/**/*.tex'
+      - '.github/workflows/latex.yaml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'paper/**/*.tex'
+      - 'paper/**/*.bib'
+      - 'paper/Makefile'
+      - 'slides/**/*.tex'
+      - '.github/workflows/latex.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Source hygiene check (stray TODO/FIXME/XXX comments)
+        run: |
+          if grep -niE '%.*\b(TODO|FIXME|XXX|HACK)\b' paper/agent-readable-web-whitepaper.tex slides/agent-readable-web.tex; then
+            echo "::error::Found stray draft comments in LaTeX sources"
+            exit 1
+          fi
+
+      - name: Compile LaTeX white paper (zero --shell-escape)
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
+        with:
+          working_directory: paper
+          root_file: agent-readable-web-whitepaper.tex
+          args: '-pdf -file-line-error -interaction=nonstopmode -synctex=1'
+
+      - name: Verify zero undefined citations or cross-references
+        run: |
+          if grep -E "Citation .* undefined|Reference .* undefined|There were undefined references" paper/agent-readable-web-whitepaper.log; then
+            echo "::error::Undefined citations or cross-references detected in white paper log"
+            exit 1
+          fi
+
+      - name: Compile Beamer slide deck
+        uses: xu-cheng/latex-action@6549dc21effb2730855a1281407ecfcececc6c1b # v4
+        with:
+          working_directory: slides
+          root_file: agent-readable-web.tex
+          args: '-pdf -file-line-error -interaction=nonstopmode'
+
+      - name: Upload compiled PDF artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: agent-readable-web-pdfs
+          path: |
+            paper/agent-readable-web-whitepaper.pdf
+            slides/agent-readable-web.pdf
+          if-no-files-found: error

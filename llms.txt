@@ -1,0 +1,45 @@
+# Agent-Readable Web
+
+> Machine-Readable Content & Empirical LLM Discovery Evaluation — CU Denver Business School (BUS 6204) & Bitsmasher Lab. DOI: https://doi.org/10.5281/zenodo.24785754
+
+## White Paper & Citations
+- [White Paper PDF](paper/agent-readable-web-whitepaper.pdf): *Engineering the Agent-Readable Web* (Working Draft v0.1, Dec 2, 2026) — 5-page two-column technical white paper co-authored by Franklin E. Diaz and Nathan Wintroub.
+- [White Paper LaTeX Source](paper/agent-readable-web-whitepaper.tex): Full LaTeX source with architecture TikZ diagram, Table 1 (surface inventory), and Table 2 (24-prompt empirical comparison).
+- [BibTeX References](paper/mybib.bib): Bibliography for `llms.txt`, `agents.txt`, HERALD, Evil Martians `llms-visibility`, June, and Google `web.dev` agent guidance.
+- [Citation Metadata](CITATION.cff): Machine-readable citation file (version 1.0.0, MIT License, DOI 10.5281/zenodo.24785754).
+
+## Empirical Reports & Submissions
+- [Final Report](report/final-report.md): Nathan Wintroub's standalone Fall 2026 empirical evaluation of Duck AI, ChatGPT, and Gemini across `llms.txt`, `llms-full.txt`, `index.json`, and `robots.txt` (24 prompts).
+- [Discovery Landscape Notes](report/discovery-landscape-notes.md): Phase 1 survey of `bitsmasher.net` discovery paths alongside `llms.txt`, `agents.txt`, HERALD, `llms-visibility`, and June.
+- [Final Report DOCX](data/submissions/2026-12-02-final-report.docx): Original submitted Word document (December 2, 2026).
+- [Discovery Landscape DOCX](data/submissions/2026-10-23-discovery-landscape-v2.docx): Original Phase 1 Word submission (October 23, 2026).
+
+## Empirical Evaluation Traces
+- [Gemini Trace (`llms.txt`)](data/traces/llms-txt-gemini.md): Raw Gemini prompts, responses, and 3 follow-up turns on `bitsmasher.net/llms.txt`.
+- [ChatGPT Trace (`llms.txt`)](data/traces/llms-txt-chatgpt.md): Raw ChatGPT prompts, responses, and 3 follow-up turns on `bitsmasher.net/llms.txt`.
+- [Duck AI Trace (`llms.txt`)](data/traces/llms-txt-duckai.md): Raw Duck AI prompt and response on `bitsmasher.net/llms.txt`.
+- [Consolidated Corpus Trace (`llms-full.txt`)](data/traces/llms-full-txt.md): Raw evaluation prompts/responses for `bitsmasher.net/llms-full.txt`.
+- [JSON Feed Trace (`index.json`)](data/traces/index-json.md): Raw evaluation prompts/responses for `bitsmasher.net/index.json`.
+- [Crawler Policy Trace (`robots.txt`)](data/traces/robots-txt.md): Raw evaluation prompts/responses for `bitsmasher.net/robots.txt`.
+- [Repository Self-Test Trace](data/traces/repo-self-test.md): Section 2.D dogfooding benchmark comparing unassisted GitHub HTML vs. `llms.txt` + `AGENTS.md` (`qwen2.5-coder:latest`).
+
+## Proposals & Planning
+- [Research Assistant Work Plan](docs/work-plan.md): Original 10-hour Fall 2026 mentored research contract and deliverables plan.
+- [Chrome Modern Web Guidance v1 Comparison](docs/chrome-modern-web-guidance-comparison.md): Comparative analysis of upstream code-generation guidance vs. downstream discovery manifests.
+- [Default Scaffolding Proposal](docs/default-scaffolding-proposal.md): Architectural proposal for default machine-readable content scaffolding at scale.
+
+## Presentations & Demo Scripts
+- [Slide Deck PDF](slides/agent-readable-web.pdf): *Engineering the Agent-Readable Web* (7-slide Beamer presentation).
+- [Slide Deck LaTeX Source](slides/agent-readable-web.tex): Beamer source for the presentation.
+- [Live Demo Script](slides/SCRIPT.md): Autonomous site discovery demo script (Wonderland to `bitsmasher.net`).
+
+## Agent Skills & Documentation
+- [Project Overview](README.md): Research questions, testbed artifacts, and summary of empirical findings.
+- [Agent Discovery Skill](SKILL.md): Reusable `SKILL.md` runbook for auditing web-native machine readability, DOM standards, edge headers, and verification loops.
+- [Agent Governance Contract](AGENTS.md): Repository guardrails for coding and research agents (semantic boundaries, immutable archives, manifest parity).
+
+## Machine-Readable Manifests
+- [JSON Feed](index.json): JSON Feed v1.1 manifest of all project artifacts.
+- [Full LLM Corpus](llms-full.txt): Consolidated plaintext/Markdown corpus of all project documentation and reports.
+- [Agent Manifest](.well-known/agent.json): Universal agent capability and identity manifest.
+- [Crawler Policy](robots.txt): Automated crawler access rules.
