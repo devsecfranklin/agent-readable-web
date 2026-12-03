@@ -2,9 +2,12 @@
 
 > *Machine-Readable Content & Empirical LLM Discovery Evaluation*
 
-**DOI:** [10.5281/zenodo.24785754](https://doi.org/10.5281/zenodo.24785754)
-
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24785754.svg)](https://doi.org/10.5281/zenodo.24785754)
 [![ORCID](https://img.shields.io/badge/ORCID-0000--0003--4586--8500-brightgreen)](https://orcid.org/0000-0003-4586-8500)
+[![Build LaTeX](https://github.com/devsecfranklin/agent-readable-web/actions/workflows/latex.yaml/badge.svg)](https://github.com/devsecfranklin/agent-readable-web/actions/workflows/latex.yaml)
+[![Manifests & Parity](https://github.com/devsecfranklin/agent-readable-web/actions/workflows/examples-check.yaml/badge.svg)](https://github.com/devsecfranklin/agent-readable-web/actions/workflows/examples-check.yaml)
+[![Markdown Lint](https://github.com/devsecfranklin/agent-readable-web/actions/workflows/markdown.yaml/badge.svg)](https://github.com/devsecfranklin/agent-readable-web/actions/workflows/markdown.yaml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 
 ---
 
