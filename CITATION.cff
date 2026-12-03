@@ -3,7 +3,13 @@
   "authors": [
     {
       "name": "Franklin Diaz",
-      "orcid": "0000-0003-4586-8500"
+      "orcid": "0000-0003-4586-8500",
+      "roles": ["Principal Investigator"]
+    },
+    {
+      "name": "Nathan Wintroub",
+      "orcid": "",
+      "roles": ["Researcher"]
     }
   ],
   "version": "1.0.0",
@@ -13,6 +19,6 @@
   },
   "doi": "10.5281/zenodo.24785754",
   "citation_requirements": {
-    "minimum_cite_string": "Franklin Diaz, \"Agent-Readable Web: Closing the Human-Machine Interface Gap\", 2026. DOI: 10.5281/zenodo.24785754"
+    "minimum_cite_string": "Franklin Diaz and Nathan Wintroub, \"Agent-Readable Web: Closing the Human-Machine Interface Gap\", 2026. DOI: 10.5281/zenodo.24785754"
   }
 }
