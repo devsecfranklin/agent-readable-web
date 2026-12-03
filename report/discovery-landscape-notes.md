@@ -36,28 +36,28 @@ These serve different purposes: **JSON feeds and `llms.txt` help an agent find a
 - **What to borrow:** A compact site map, page descriptions, explicit priorities, and links to clean source content.
 
 ### 2. `agents.txt` — Capability Discovery
-![agents.txt capability discovery overview](../assets/images/landscape-agents-txt.jpg)
+![agents.txt capability discovery overview](../images/landscape-agents-txt.jpg)
 
 - **Resource:** [Specification on GitHub](https://github.com/agents-txt/agents-txt)
 - **Summary:** This project distinguishes between telling agents what a website contains and telling them what capabilities it supports. Its companion `agents.json` can describe available interfaces, including MCP servers and skill packages.
 - **What to borrow:** Separate content discovery from interaction capabilities. Don't make the skill file carry every piece of metadata itself.
 
 ### 3. HERALD — Unified Discovery Generation
-![HERALD unified discovery generation overview](../assets/images/landscape-herald.jpg)
+![HERALD unified discovery generation overview](../images/landscape-herald.jpg)
 
 - **Resource:** [GitHub repository](https://github.com/agents-txt/herald)
 - **Summary:** HERALD generates multiple discovery files from one configuration, including `robots.txt`, `sitemap.xml`, `llms.txt`, and the `agents.txt` family. This helps avoid inconsistencies between independently maintained files.
 - **What to borrow:** Generate the catalog, skill links, and page summaries from a common source of truth.
 
 ### 4. `llms-visibility` — Practical Implementation Techniques
-![Evil Martians llms-visibility skill overview](../assets/images/landscape-llms-visibility.jpg)
+![Evil Martians llms-visibility skill overview](../images/landscape-llms-visibility.jpg)
 
 - **Resource:** [GitHub skill (`SKILL.md`)](https://github.com/evilmartians/agent-skills/blob/main/skills/llms-visibility/SKILL.md)
 - **Summary:** This skill covers clean Markdown delivery, content negotiation, alternate links, and pitfalls that can make pages difficult for LLMs to consume. It is particularly useful for translating general ideas into testable implementation requirements.
 - **What to borrow:** Precise technical instructions, explicit edge cases, and verifiable implementation checks.
 
 ### 5. June — Connected Discovery Resources
-![June connected discovery resources overview](../assets/images/landscape-june.jpg)
+![June connected discovery resources overview](../images/landscape-june.jpg)
 
 - **Resource:** [Built-in `llms.txt` documentation](https://june.build/docs/features-llms-txt)
 - **Summary:** This example documents a connected approach: an `llms.txt` index, clean page representations, skill files, tool descriptions, and verification hashes for downloaded skills.
