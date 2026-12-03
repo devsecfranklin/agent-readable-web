@@ -14,7 +14,7 @@
       "url": "mailto:nathan.wintroub@ucdenver.edu"
     }
   ],
-  "totalItems": 15,
+  "totalItems": 17,
   "lastUpdated": "2026-12-03T00:00:00Z",
   "items": [
     {
@@ -268,6 +268,41 @@
       "tags": [
         "proposal",
         "architecture"
+      ]
+    },
+    {
+      "id": "agents-md",
+      "url": "AGENTS.md",
+      "title": "AGENTS.md \u2014 Repository Governance Contract",
+      "date_published": "2026-12-03T00:00:00Z",
+      "summary": "Coding- and research-agent guardrails defining semantic boundaries, immutable archives, manifest parity, and non-destructive rules.",
+      "keywords": [
+        "agents-md",
+        "governance",
+        "guardrails"
+      ],
+      "tags": [
+        "governance",
+        "policy"
+      ]
+    },
+    {
+      "id": "trace-repo-self-test",
+      "url": "data/traces/repo-self-test.md",
+      "title": "Repository Self-Test: Unassisted HTML vs. Structured Manifests",
+      "date_published": "2026-12-03T00:00:00Z",
+      "summary": "Section 2.D dogfooding evaluation comparing unassisted GitHub HTML (6,878 prompt tokens, 20.88s) against llms.txt + AGENTS.md (1,685 prompt tokens, 2.49s) using qwen2.5-coder:latest.",
+      "keywords": [
+        "dogfooding",
+        "self-test",
+        "token-efficiency",
+        "llms-txt",
+        "agents-md"
+      ],
+      "tags": [
+        "trace",
+        "benchmark",
+        "self-test"
       ]
     }
   ]

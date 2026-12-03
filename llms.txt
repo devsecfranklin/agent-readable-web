@@ -21,6 +21,7 @@
 - [Consolidated Corpus Trace (`llms-full.txt`)](data/traces/llms-full-txt.md): Raw evaluation prompts/responses for `bitsmasher.net/llms-full.txt`.
 - [JSON Feed Trace (`index.json`)](data/traces/index-json.md): Raw evaluation prompts/responses for `bitsmasher.net/index.json`.
 - [Crawler Policy Trace (`robots.txt`)](data/traces/robots-txt.md): Raw evaluation prompts/responses for `bitsmasher.net/robots.txt`.
+- [Repository Self-Test Trace](data/traces/repo-self-test.md): Section 2.D dogfooding benchmark comparing unassisted GitHub HTML vs. `llms.txt` + `AGENTS.md` (`qwen2.5-coder:latest`).
 
 ## Proposals & Planning
 - [Research Assistant Work Plan](docs/work-plan.md): Original 10-hour Fall 2026 mentored research contract and deliverables plan.
@@ -35,6 +36,7 @@
 ## Agent Skills & Documentation
 - [Project Overview](README.md): Research questions, testbed artifacts, and summary of empirical findings.
 - [Agent Discovery Skill](SKILL.md): Reusable `SKILL.md` runbook for auditing web-native machine readability, DOM standards, edge headers, and verification loops.
+- [Agent Governance Contract](AGENTS.md): Repository guardrails for coding and research agents (semantic boundaries, immutable archives, manifest parity).
 
 ## Machine-Readable Manifests
 - [JSON Feed](index.json): JSON Feed v1.1 manifest of all project artifacts.
