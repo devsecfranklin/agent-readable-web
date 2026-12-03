@@ -1,0 +1,130 @@
+{
+  "version": "https://jsonfeed.org/version/1.1",
+  "title": "Agent-Readable Web: Machine-Readable Content & Empirical LLM Discovery Evaluation",
+  "home_page_url": "https://github.com/devsecfranklin/agent-readable-web",
+  "feed_url": "https://raw.githubusercontent.com/devsecfranklin/agent-readable-web/main/index.json",
+  "description": "Empirical evaluation of machine-readable web discovery artifacts (llms.txt, llms-full.txt, index.json, robots.txt, SKILL.md) across Duck AI, ChatGPT, and Gemini.",
+  "authors": [
+    {
+      "name": "Franklin E. Diaz",
+      "url": "https://orcid.org/0000-0003-4586-8500"
+    },
+    {
+      "name": "Nathan Wintroub",
+      "url": "mailto:nathan.wintroub@ucdenver.edu"
+    }
+  ],
+  "totalItems": 6,
+  "lastUpdated": "2026-12-03T00:00:00Z",
+  "items": [
+    {
+      "id": "agent-readable-web-whitepaper",
+      "url": "paper/agent-readable-web-whitepaper.pdf",
+      "title": "Engineering the Agent-Readable Web (Working Draft v0.1)",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Co-authored technical white paper synthesizing the bitsmasher.net discovery architecture, 24-prompt cross-platform LLM evaluation, and enterprise agent-readiness blueprint.",
+      "keywords": [
+        "agent-readable-web",
+        "llms-txt",
+        "json-feed",
+        "skill-md",
+        "llm-evaluation",
+        "semiotic-efficiency"
+      ],
+      "tags": [
+        "whitepaper",
+        "llms.txt",
+        "evaluation"
+      ]
+    },
+    {
+      "id": "final-report",
+      "url": "report/final-report.md",
+      "title": "Fall 2026 Honors Research Project — Final Report",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Standalone empirical comparison of Duck AI, ChatGPT, and Gemini across llms.txt, llms-full.txt, index.json, and robots.txt using 24 standardized prompts.",
+      "keywords": [
+        "duck-ai",
+        "chatgpt",
+        "gemini",
+        "empirical-evaluation",
+        "retrieval"
+      ],
+      "tags": [
+        "report",
+        "empirical",
+        "bus-6204"
+      ]
+    },
+    {
+      "id": "discovery-landscape-notes",
+      "url": "report/discovery-landscape-notes.md",
+      "title": "Machine-Readable Discovery Landscape & Pattern Notes",
+      "date_published": "2026-10-23T00:00:00Z",
+      "summary": "Phase 1 ecosystem survey comparing bitsmasher.net discovery paths with llms.txt, agents.txt, HERALD, Evil Martians llms-visibility, and June.",
+      "keywords": [
+        "agents-txt",
+        "herald",
+        "llms-visibility",
+        "june",
+        "discovery-patterns"
+      ],
+      "tags": [
+        "landscape",
+        "standards",
+        "phase-1"
+      ]
+    },
+    {
+      "id": "agent-discovery-skill",
+      "url": "SKILL.md",
+      "title": "Agent Discovery & Machine Readability Engineering (SKILL.md)",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Reusable agent runbook specifying discovery architecture, DOM/schema standards, edge serving contracts, and curl verification loops.",
+      "keywords": [
+        "skill-md",
+        "audit",
+        "edge-headers",
+        "dom-standards"
+      ],
+      "tags": [
+        "skill",
+        "verification",
+        "runbook"
+      ]
+    },
+    {
+      "id": "presentation-slides",
+      "url": "slides/agent-readable-web.pdf",
+      "title": "Engineering the Agent-Readable Web (Slide Deck)",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "7-slide Beamer presentation summarizing the human-machine interface gap, discovery triad, and empirical platform findings.",
+      "keywords": [
+        "slides",
+        "beamer",
+        "presentation"
+      ],
+      "tags": [
+        "slides",
+        "presentation"
+      ]
+    },
+    {
+      "id": "live-demo-script",
+      "url": "slides/SCRIPT.md",
+      "title": "Live Demo Script: Autonomous Site Discovery (Wonderland to bitsmasher.net)",
+      "date_published": "2026-12-02T00:00:00Z",
+      "summary": "Three-step live demonstration comparing unstructured baseline crawling against agentic discovery via agent.json, llms.txt, and SKILL.md.",
+      "keywords": [
+        "demo",
+        "wonderland",
+        "bitsmasher",
+        "zero-crawl"
+      ],
+      "tags": [
+        "demo",
+        "script"
+      ]
+    }
+  ]
+}

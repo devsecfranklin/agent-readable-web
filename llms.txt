@@ -1,0 +1,30 @@
+# Agent-Readable Web
+
+> Machine-Readable Content & Empirical LLM Discovery Evaluation — CU Denver Business School (BUS 6204) & Bitsmasher Lab. DOI: https://doi.org/10.5281/zenodo.24785754
+
+## White Paper & Citations
+- [White Paper PDF](paper/agent-readable-web-whitepaper.pdf): *Engineering the Agent-Readable Web* (Working Draft v0.1, Dec 2, 2026) — 5-page two-column technical white paper co-authored by Franklin E. Diaz and Nathan Wintroub.
+- [White Paper LaTeX Source](paper/agent-readable-web-whitepaper.tex): Full LaTeX source with architecture TikZ diagram, Table 1 (surface inventory), and Table 2 (24-prompt empirical comparison).
+- [BibTeX References](paper/mybib.bib): Bibliography for `llms.txt`, `agents.txt`, HERALD, Evil Martians `llms-visibility`, June, and Google `web.dev` agent guidance.
+- [Citation Metadata](CITATION.cff): Machine-readable citation file (version 1.0.0, MIT License, DOI 10.5281/zenodo.24785754).
+
+## Empirical Reports & Submissions
+- [Final Report](report/final-report.md): Nathan Wintroub's standalone Fall 2026 empirical evaluation of Duck AI, ChatGPT, and Gemini across `llms.txt`, `llms-full.txt`, `index.json`, and `robots.txt` (24 prompts).
+- [Discovery Landscape Notes](report/discovery-landscape-notes.md): Phase 1 survey of `bitsmasher.net` discovery paths alongside `llms.txt`, `agents.txt`, HERALD, `llms-visibility`, and June.
+- [Final Report DOCX](submissions/2026-12-02-final-report.docx): Original submitted Word document (December 2, 2026).
+- [Discovery Landscape DOCX](submissions/2026-10-23-discovery-landscape-v2.docx): Original Phase 1 Word submission (October 23, 2026).
+
+## Presentations & Demo Scripts
+- [Slide Deck PDF](slides/agent-readable-web.pdf): *Engineering the Agent-Readable Web* (7-slide Beamer presentation).
+- [Slide Deck LaTeX Source](slides/agent-readable-web.tex): Beamer source for the presentation.
+- [Live Demo Script](slides/SCRIPT.md): Autonomous site discovery demo script (Wonderland to `bitsmasher.net`).
+
+## Agent Skills & Documentation
+- [Project Overview](README.md): Research questions, testbed artifacts, and summary of empirical findings.
+- [Agent Discovery Skill](SKILL.md): Reusable `SKILL.md` runbook for auditing web-native machine readability, DOM standards, edge headers, and verification loops.
+
+## Machine-Readable Manifests
+- [JSON Feed](index.json): JSON Feed v1.1 manifest of all project artifacts.
+- [Full LLM Corpus](llms-full.txt): Consolidated plaintext/Markdown corpus of all project documentation and reports.
+- [Agent Manifest](.well-known/agent.json): Universal agent capability and identity manifest.
+- [Crawler Policy](robots.txt): Automated crawler access rules.

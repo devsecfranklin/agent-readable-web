@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json.schemastore.org/agent-manifest.json",
+  "name": "agent-readable-web",
+  "display_name": "Agent-Readable Web Research Archive",
+  "version": "1.0.0",
+  "description": "Machine-readable content architecture and empirical LLM discovery evaluation across Duck AI, ChatGPT, and Gemini (CU Denver Business School BUS 6204 & Bitsmasher Lab).",
+  "homepage_url": "https://github.com/devsecfranklin/agent-readable-web",
+  "documentation_url": "paper/agent-readable-web-whitepaper.pdf",
+  "doi": "https://doi.org/10.5281/zenodo.24785754",
+  "contact": {
+    "name": "Franklin E. Diaz",
+    "orcid": "0000-0003-4586-8500",
+    "email": "franklin@bitsmasher.net"
+  },
+  "capabilities": {
+    "llms_manifest": "llms.txt",
+    "llms_full_corpus": "llms-full.txt",
+    "feeds": [
+      {
+        "type": "application/feed+json",
+        "url": "index.json",
+        "title": "Agent-Readable Web Artifacts"
+      }
+    ],
+    "skills": [
+      {
+        "name": "agent-discovery",
+        "type": "text/markdown",
+        "url": "SKILL.md"
+      }
+    ]
+  }
+}
