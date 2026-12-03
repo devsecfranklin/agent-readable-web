@@ -4,7 +4,7 @@
 > **Faculty Sponsor:** Franklin Diaz, CU Denver Business School (BUS 6204)  
 > **Testbed:** [www.bitsmasher.net](https://www.bitsmasher.net)  
 > **Date:** December 2, 2026  
-> **Original Submission:** [`submissions/2026-12-02-final-report.docx`](../submissions/2026-12-02-final-report.docx)
+> **Original Submission:** [`data/submissions/2026-12-02-final-report.docx`](../data/submissions/2026-12-02-final-report.docx)
 
 ---
 

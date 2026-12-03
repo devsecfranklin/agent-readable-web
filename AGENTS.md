@@ -12,7 +12,7 @@ This repository (`devsecfranklin/agent-readable-web`) houses academic research b
    - Never present unverified claims, inferred file contents, or extrapolated platform capabilities as confirmed empirical data.
 
 2. **File & Directory Boundaries**
-   - **Immutable Archives (`submissions/`):** Do not edit original student Word submissions (`submissions/*.docx`).
+   - **Immutable Archives (`data/submissions/`):** Do not edit original student Word submissions (`data/submissions/*.docx`).
    - **Primary Empirical Data (`data/traces/`):** Preserve verbatim prompt/response logs and source issue provenance headers; do not alter historical model outputs.
    - **Synthesis & Publications (`report/`, `paper/`, `slides/`):** Keep LaTeX (`paper/`, `slides/`) and Markdown (`report/`) synchronized with verified empirical results.
    - **Proposals & Planning (`docs/`):** Place forward-looking architecture proposals and work plans here.

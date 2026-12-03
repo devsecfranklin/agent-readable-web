@@ -11,8 +11,8 @@
 ## Empirical Reports & Submissions
 - [Final Report](report/final-report.md): Nathan Wintroub's standalone Fall 2026 empirical evaluation of Duck AI, ChatGPT, and Gemini across `llms.txt`, `llms-full.txt`, `index.json`, and `robots.txt` (24 prompts).
 - [Discovery Landscape Notes](report/discovery-landscape-notes.md): Phase 1 survey of `bitsmasher.net` discovery paths alongside `llms.txt`, `agents.txt`, HERALD, `llms-visibility`, and June.
-- [Final Report DOCX](submissions/2026-12-02-final-report.docx): Original submitted Word document (December 2, 2026).
-- [Discovery Landscape DOCX](submissions/2026-10-23-discovery-landscape-v2.docx): Original Phase 1 Word submission (October 23, 2026).
+- [Final Report DOCX](data/data/submissions/2026-12-02-final-report.docx): Original submitted Word document (December 2, 2026).
+- [Discovery Landscape DOCX](data/data/submissions/2026-10-23-discovery-landscape-v2.docx): Original Phase 1 Word submission (October 23, 2026).
 
 ## Empirical Evaluation Traces
 - [Gemini Trace (`llms.txt`)](data/traces/llms-txt-gemini.md): Raw Gemini prompts, responses, and 3 follow-up turns on `bitsmasher.net/llms.txt`.
