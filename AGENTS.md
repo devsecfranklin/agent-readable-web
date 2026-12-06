@@ -1,27 +1,27 @@
-# AGENTS.md — Repository Governance Contract
+# Agent-Readable Web
 
-## Scope & Intent
-This repository (`devsecfranklin/agent-readable-web`) houses academic research by **Franklin E. Diaz** (Principal Investigator, CU Denver Business School / Bitsmasher Lab) and **Nathan Wintroub** (Researcher, BUS 6204) studying web-native machine readability, semiotic efficiency, and empirical LLM discovery.
+Research on web-native machine readability, semiotic efficiency, and empirical LLM discovery (`devsecfranklin/agent-readable-web`). See [llms.txt](llms.txt) for the machine-readable catalog.
 
----
+## Where things live
 
-## Operating Rules for Coding & Research Agents
+| Folder / File | What it holds |
+|---|---|
+| `stages/` | 4-stage research pipeline (`01_trace` through `04_manifests`) |
+| `_shared/` | factory: governance & epistemic rules ([research-standards.md](_shared/research-standards.md)) |
+| `_tools/` | validation scripts (`links.py`, `index.py`) |
+| `benchmark/`, `data/` | evaluation harness (`api_harness.py`), empirical traces, immutable `.docx` submissions |
+| `report/`, `paper/`, `slides/` | Markdown reports, LaTeX whitepaper, Beamer deck |
+| `docs/` | forward-looking proposals and work plans |
 
-1. **Semantic & Epistemic Boundaries**
-   - Clearly distinguish completed empirical observations (`report/`, `data/traces/`, `paper/` Section 5 & Table 2) from theoretical proposals or future work (`docs/chrome-modern-web-guidance-comparison.md`, `docs/default-scaffolding-proposal.md`, `paper/` Section 7).
-   - Never present unverified claims, inferred file contents, or extrapolated platform capabilities as confirmed empirical data.
+## Route by what just happened
 
-2. **File & Directory Boundaries**
-   - **Immutable Archives (`data/submissions/`):** Do not edit original student Word submissions (`data/submissions/*.docx`).
-   - **Primary Empirical Data (`data/traces/`):** Preserve verbatim prompt/response logs and source issue provenance headers; do not alter historical model outputs.
-   - **Synthesis & Publications (`report/`, `paper/`, `slides/`):** Keep LaTeX (`paper/`, `slides/`) and Markdown (`report/`) synchronized with verified empirical results.
-   - **Proposals & Planning (`docs/`):** Place forward-looking architecture proposals and work plans here.
-   - **Machine Discovery Layer (`llms.txt`, `llms-full.txt`, `index.json`, `.well-known/agent.json`, `robots.txt`, `SKILL.md`):** Update manifests whenever primary artifacts are added, renamed, or removed so `index.json` and `llms.txt` remain in parity with the repository.
+| If | Go to | Then stop at |
+|---|---|---|
+| orienting on the pipeline | [CONTEXT.md](CONTEXT.md) | stage list |
+| starting a new eval run | [01_trace](stages/01_trace/CONTEXT.md) | stage 01 check |
+| previous stage passed its check | next numbered stage in `stages/` | that stage's check |
+| asked for status | scan `stages/*/output/` and any `check.md` | report what exists |
 
-3. **Documentation & Markup Standards**
-   - Keep Markdown clean and compliant with standard hierarchy without bloated HTML wrappers or inline styles.
-   - Validate JSON manifests (`index.json`, `.well-known/agent.json`) after any edit.
+## The one rule
 
-4. **No Destructive Operations**
-   - Do not rewrite git history, force-push to `main`, or introduce unnecessary build daemons, databases, or external runtime dependencies.
-   - Do not push to remote repositories or modify external GitHub issues/PRs without explicit confirmation from the maintainer.
+One agent loads only the current stage's `CONTEXT.md` and its named inputs. Nothing moves to the next stage until the current stage's check passes.
