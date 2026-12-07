@@ -14,7 +14,7 @@
         {\normalsize\bfseries Franklin E. Diaz\textsuperscript{1,2}\,[Principal Investigator]\, \,and\, Nathan Wintroub\textsuperscript{1}\,[Researcher]}\\[4pt]
         {\small \textsuperscript{1}Business School, Information Systems, University of Colorado Denver (Office: BUS 6204) \quad $\cdot$ \quad \textsuperscript{2}Bitsmasher Lab}\\[2pt]
         {\footnotesize\color{medgray} Principal Investigator: \href{mailto:franklin.diaz@ucdenver.edu}{franklin.diaz@ucdenver.edu} \quad $\cdot$ \quad ORCID: \href{https://orcid.org/0000-0003-4586-8500}{0000-0003-4586-8500}}\\[2pt]
-        {\footnotesize\color{medgray} Researcher: \href{mailto:nathan.wintroub@ucdenver.edu}{nathan.wintroub@ucdenver.edu} \quad $\cdot$ \quad Date: December 2, 2026 \quad $\cdot$ \quad Status: v1.0 \quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.24785754}{DOI: 10.5281/zenodo.24785754} \quad $\cdot$ \quad \href{https://github.com/devsecfranklin/agent-readable-web}{github.com/devsecfranklin/agent-readable-web}}
+        {\footnotesize\color{medgray} Researcher: \href{mailto:nathan.wintroub@ucdenver.edu}{nathan.wintroub@ucdenver.edu} \quad $\cdot$ \quad Date: December 7, 2026 \quad $\cdot$ \quad Status: v1.1 \quad $\cdot$ \quad \href{https://doi.org/10.5281/zenodo.24785754}{DOI: 10.5281/zenodo.24785754} \quad $\cdot$ \quad \href{https://github.com/devsecfranklin/agent-readable-web}{github.com/devsecfranklin/agent-readable-web}}
     \end{center}
     \vspace{4pt}
     \noindent\color{darkblue}\rule{\linewidth}{0.8pt}\color{black}
@@ -61,6 +61,29 @@ Recent community proposals and production engineering efforts converge around se
 \end{itemize}
 
 Crucially, production telemetry tempers naive optimism about standalone Markdown files. Evil Martians' \code{llms-visibility} analysis~\cite{evilmartians_llms_visibility} found that a large share of automated LLM traffic (notably consumer browsing agents) still fetches rendered HTML rather than requesting \code{/llms.txt} or \code{.md} alternates by default. As synthesized in our Phase~1 landscape survey (\cpath{report/discovery-landscape-notes.md}), each format solves a distinct layer of the discovery stack: JSON feeds and \code{llms.txt} help an agent locate and understand content; \code{SKILL.md} teaches repeatable task workflows; \code{AGENTS.md} establishes repository-level governance guardrails; and semantic HTML with structured metadata helps agents interpret individual pages. Similarly, Google's \code{web.dev} guidance~\cite{google_webdev_agents} emphasizes semantic HTML, accessible names and roles, and stable DOM landmarks for agents navigating through accessibility trees. Meanwhile, Chrome's Modern Web Guidance~v1~\cite{walton2026mwg} addresses the complementary \emph{upstream} problem---guiding code-generation agents to produce modern web code---whereas \code{llms.txt} and structured feeds target \emph{downstream} content comprehension. Enterprises therefore require a layered strategy: clean semantic HTML for universal compatibility paired with structured discovery manifests for high-efficiency agentic ingestion.
+
+\subsection{Upstream Code Guidance vs.\ Downstream Content Discovery}
+
+As summarized in Table~\ref{tab:positioning} (synthesizing \cpath{docs/chrome-modern-web-guidance-comparison.md}), the broader agent-web ecosystem splits along two complementary axes: \textbf{site-published maps} (hosted by the website owner to give visiting agents an authoritative, low-token orientation) versus \textbf{agent-carried skills} (installed inside the agent harness to supply general web-platform expertise across any site). Chrome's Modern Web Guidance~v1.0~\cite{walton2026mwg} exemplifies the upstream skill model---embedding $280$ modern web features across Baseline-backed APIs via \code{search}, \code{retrieve}, and \code{legacy-scan} workflows while pruning boilerplate that models already know. Conversely, \code{agent-readable-web} targets downstream content consumption, while adjacent systems such as Hermes~Agent (\code{agentskills.io}-compatible persistent skills) and LLM-Website-Generator (zero-setup prompt-to-HTML previews) address cross-session skill retention and direct UI synthesis.
+
+\begin{table}[t]
+\centering
+\caption{Positioning: Site-Published Maps vs.\ Agent-Carried Skills.}
+\label{tab:positioning}
+\scriptsize
+\begin{tabular}{@{}p{2.2cm}p{1.9cm}p{3.9cm}@{}}
+\toprule
+\textbf{Approach} & \textbf{Direction} & \textbf{Primary Mechanism \& Scope} \\
+\midrule
+Chrome MWG~v1.0~\cite{walton2026mwg} & Upstream (code gen.) & Agent-installed skills ($280$ web features, Baseline data, boilerplate pruning) \\
+\texttt{agent-readable-web} & Downstream (reading) & Site-published \code{llms.txt}, \code{index.json}, \code{SKILL.md}, and semantic HTML \\
+Hermes~Agent & Agent memory & Persistent \code{agentskills.io} skill library and cross-session recall \\
+LLM-Website-Gen. & Direct UI synthesis & Zero-setup prompt-to-HTML/Tailwind with live preview \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Comparing these approaches highlights two structural trade-offs. First, site-published manifests face a ``push-model'' adoption bottleneck (Evil Martians' $\sim 73\%$ HTML-only traffic finding~\cite{evilmartians_llms_visibility}), whereas agent-carried skills work immediately across any domain but lack site-specific ground truth. Second, they differ in \emph{trust authority}: MWG is curated by browser engineers, whereas \code{llms.txt} is self-asserted by site owners, reinforcing the need for independent retrieval verification.
 
 %%% SECTION 3 %%%
 \section{Testbed Architecture: \texttt{bitsmasher.net}}
@@ -277,6 +300,24 @@ Organizations preparing internal knowledge bases or public technical portals for
     \item \textbf{Maintain clean, semantic HTML alongside Markdown mirrors:} Use explicit \code{<main>} landmarks, \code{<link rel="alternate">} discovery tags, and Schema.org JSON-LD so crawlers that ignore \code{/llms.txt} still extract accurate structure~\cite{google_webdev_agents}.
     \item \textbf{Make agent instructions explicit and verifiable:} Publish task-specific \code{SKILL.md} runbooks with clear verification commands and, where security-sensitive, SHA-256 digests so consuming agents can validate instruction integrity~\cite{june_llmstxt}.
 \end{enumerate}
+
+Table~\ref{tab:enterprise_matrix} (detailed in \cpath{paper/V1.1-enterprise-decision-matrix.md}) summarizes how organizations can select between a layered upstream+downstream deployment and a manifests-only footprint based on operational constraints.
+
+\begin{table}[t]
+\centering
+\caption{Enterprise Layering Decision Matrix (v1.1).}
+\label{tab:enterprise_matrix}
+\scriptsize
+\begin{tabular}{@{}p{2.7cm}p{2.2cm}p{3.1cm}@{}}
+\toprule
+\textbf{Organizational Constraint} & \textbf{Recommended Pattern} & \textbf{Primary Benefit} \\
+\midrule
+Control over agent harness & Layered (MWG + \code{llms.txt}) & Upstream code gates + downstream site orientation \\
+Third-party ingestion only & Manifests-only (\code{llms.txt} + JSON Feed) & Zero agent-side install; progressive disclosure \\
+Restricted egress / air-gapped & Static manifests + pinned \code{SKILL.md} & Deterministic parsing with zero external npm deps \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \subsection{Security Considerations: Indirect Prompt Injection}
 

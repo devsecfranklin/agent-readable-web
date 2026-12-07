@@ -74,3 +74,19 @@ Write your analysis as a markdown file in `phase-4-synthesis/comparative-mwg-ana
 - [Evaluation dashboard](https://goo.gle/mwg-evals)
 - [GitHub repo](https://github.com/GoogleChrome/modern-web-guidance)
 - Our existing analysis: [Issue #1 — Work Plan](https://github.com/Nate-win4/Honors-Project/issues/1), [PR #2 — machine-web sync](https://github.com/Nate-win4/Honors-Project/pull/2)
+
+---
+
+## Related Work & Positioning Synthesis (v1.1 Reference)
+
+| Approach | Direction | Key Differentiator |
+| :--- | :--- | :--- |
+| **Chrome MWG (v1.0)** | Upstream (*generating* code) | Browser-vendor authority across **280 modern web features**; token-optimized guidelines (`search`, `retrieve`, `legacy-scan`) that prune boilerplate models already know |
+| **`agent-readable-web`** | Downstream (*consuming* web content) | `llms.txt` / `index.json` / `SKILL.md` discovery, semantic HTML dual-surface parity, and empirical LLM retrieval evaluation |
+| **Hermes Agent** *(Nous Research)* | Self-improving agent memory | Persistent skill library (`agentskills.io` compatible), cross-session recall, and autonomous skill creation after complex tasks |
+| **LLM-Website-Generator** *(yuzaiakira)* | Direct-to-user generation | Zero-setup prompt → HTML/Tailwind conversion with live preview and multi-provider switching |
+
+### Key Takeaways for `agent-readable-web`
+1. **Token Pruning Alignment:** MWG's explicit pruning of lowest-common-denominator content reinforces our semiotic-efficiency argument for concise `llms.txt` / `index.json` manifests.
+2. **Skill Persistence (`agentskills.io`):** Hermes's persistent skill pattern complements our `SKILL.md` discovery architecture (`bitsmasher.net/research/skills/`).
+3. **Operational Scope Boundary:** MWG targets **frontend HTML/CSS/JS codebases** (e.g., `bitsmasher.net` static web assets on `wonderland`), whereas `agent-readable-web` houses research manuscripts, benchmarks, and discovery manifests.
