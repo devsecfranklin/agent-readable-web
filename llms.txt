@@ -6,7 +6,7 @@
 - [White Paper PDF](paper/agent-readable-web-whitepaper.pdf): *Engineering the Agent-Readable Web* (Working Draft v0.1, Dec 2, 2026) — 5-page two-column technical white paper co-authored by Franklin E. Diaz and Nathan Wintroub.
 - [White Paper LaTeX Source](paper/agent-readable-web-whitepaper.tex): Full LaTeX source with architecture TikZ diagram, Table 1 (surface inventory), and Table 2 (24-prompt empirical comparison).
 - [BibTeX References](paper/mybib.bib): Bibliography for `llms.txt`, `agents.txt`, HERALD, Evil Martians `llms-visibility`, June, and Google `web.dev` agent guidance.
-- [Citation Metadata](CITATION.cff): Machine-readable citation file (version 1.0.0, MIT License, DOI 10.5281/zenodo.24785754).
+- [Citation Metadata](CITATION.cff): Machine-readable citation file (version 1.1.0, MIT License, DOI 10.5281/zenodo.24785754).
 
 ## Empirical Reports & Submissions
 - [Final Report](report/final-report.md): Nathan Wintroub's standalone Fall 2026 empirical evaluation of Duck AI, ChatGPT, and Gemini across `llms.txt`, `llms-full.txt`, `index.json`, and `robots.txt` (24 prompts).

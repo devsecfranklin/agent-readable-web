@@ -85,6 +85,34 @@ LLM-Website-Gen. & Direct UI synthesis & Zero-setup prompt-to-HTML/Tailwind with
 
 Comparing these approaches highlights two structural trade-offs. First, site-published manifests face a ``push-model'' adoption bottleneck (Evil Martians' $\sim 73\%$ HTML-only traffic finding~\cite{evilmartians_llms_visibility}), whereas agent-carried skills work immediately across any domain but lack site-specific ground truth. Second, they differ in \emph{trust authority}: MWG is curated by browser engineers, whereas \code{llms.txt} is self-asserted by site owners, reinforcing the need for independent retrieval verification.
 
+\subsection{Industry Landscape: Edge Negotiation, NLWeb, WebMCP \& A2A}
+
+Beyond static manifests, four active industry initiatives (Table~\ref{tab:industry_landscape}) address adjacent layers of the agent-ready web stack:
+\begin{itemize}
+    \item \textbf{Edge Content Negotiation (Cloudflare):} Cloudflare's \emph{Markdown for Agents}~\cite{cloudflare_markdown_agents} intercepts \code{Accept: text/markdown} requests at the CDN edge, strips HTML chrome, and returns clean Markdown with \code{x-markdown-tokens} and \code{Vary: Accept} headers---directly operationalizing semi-automated Markdown parity without requiring manual \code{/llms.txt} authoring. (Where origins serve directly via \code{nginx}, such as \cpath{bitsmasher.net}, equivalent content negotiation can be implemented at the reverse-proxy layer.)
+    \item \textbf{Conversational Metadata Bridge (Microsoft NLWeb):} \code{NLWeb}~\cite{microsoft_nlweb} converts existing Schema.org and RSS feeds into conversational endpoints that natively expose Model Context Protocol (MCP) servers, lowering adoption friction on brownfield sites while remaining bounded by existing metadata quality.
+    \item \textbf{Browser-Side Tool Registration (W3C WebMCP):} \code{WebMCP}~\cite{w3c_webmcp} provides a client-side JavaScript API for pages to register declarative and imperative tools directly with browser-based agents, replacing fragile DOM click-actuation.
+    \item \textbf{Cross-Agent Discovery (Google A2A \& \code{agentskills.io}):} Google's Agent2Agent (A2A) protocol~\cite{google_a2a} standardizes inter-agent delegation via \code{/.well-known/agent-card.json} (evolving from early \code{/.well-known/agent.json} drafts), complementing portable \code{SKILL.md} workflows~\cite{agentskills_spec} that govern \emph{how} an agent reasons over domain tasks.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Industry Initiatives Across the Agent-Ready Web Stack (v1.1).}
+\label{tab:industry_landscape}
+\scriptsize
+\begin{tabular}{@{}p{2.2cm}p{1.9cm}p{3.9cm}@{}}
+\toprule
+\textbf{Initiative} & \textbf{Stack Layer} & \textbf{Mechanism \& Role} \\
+\midrule
+Cloudflare Markdown~\cite{cloudflare_markdown_agents} & Edge / Readability & \code{Accept: text/markdown} HTML stripping at CDN edge \\
+Microsoft NLWeb~\cite{microsoft_nlweb} & Query / Metadata & Schema.org + RSS exposed as conversational MCP server \\
+W3C WebMCP~\cite{w3c_webmcp} & Browser Action & JS API registering interactive DOM tools for agents \\
+Google A2A~\cite{google_a2a} & Capability / Coord. & \code{/.well-known/agent-card.json} + HTTPS/JSON-RPC \\
+Anthropic MCP / \code{SKILL.md}~\cite{agentskills_spec} & Tool \& Procedure & Universal tool connectors (MCP) + scoped \code{SKILL.md} workflows \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 %%% SECTION 3 %%%
 \section{Testbed Architecture: \texttt{bitsmasher.net}}
 
