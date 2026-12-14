@@ -42,6 +42,7 @@ The Socratic tester's use of **Bloom's Taxonomy (6 cognitive levels)** and **SOL
 ### 2. Human-in-the-Loop Calibration
 
 Northwestern's grading pipeline includes explicit instructor review cycles:
+
 - System predicts SOLO levels and ambiguity scores
 - Sends 15 edge-case interactions to instructor for manual review
 - Uses disagreements for recalibration until strong agreement achieved
@@ -75,6 +76,7 @@ The Socratic tester's scaffolded dialogue interface demonstrates conversational 
 ### Phase 1: Cross-Domain Benchmarking
 
 Create a standardized prompt suite that tests AI agents against:
+
 - Technical documentation (bitsmasher.net artifacts)
 - Pedagogical content (Socratic testing transcripts, lecture notes)
 - Mixed-domain evaluations
@@ -84,6 +86,7 @@ Create a standardized prompt suite that tests AI agents against:
 ### Phase 2: Taxonomy Interpretation Study
 
 Evaluate how different AI models interpret and apply:
+
 - Bloom's Taxonomy cognitive levels
 - SOLO structural complexity rubrics  
 - Agent-readable-web's `llms.txt`/`index.json` schemas
@@ -93,6 +96,7 @@ Evaluate how different AI models interpret and apply:
 ### Phase 3: Structured Discovery Artifacts Comparison
 
 Compare information efficiency of:
+
 | Artifact Type | Socratic Testing | Agent-Readable Web |
 |---------------|------------------|--------------------|
 | Primary files | Bloom's/SOLO rubrics, instructor guidelines | llms.txt, index.json, robots.txt |
@@ -102,6 +106,7 @@ Compare information efficiency of:
 ### Phase 4: Verification Protocol Integration
 
 Combine agent-readable-web's live-fetch verification with Socratic testing's human-audit workflow:
+
 - AI flag system detects out-of-bounds questions/errors
 - Instructor reviews edge cases
 - System recalibrates based on feedback
@@ -112,7 +117,7 @@ Combine agent-readable-web's live-fetch verification with Socratic testing's hum
 
 ### Code Repository Structure
 
-```
+```text
 projects/
 ├── agent-readable-web/
 │   ├── paper/
@@ -132,6 +137,7 @@ projects/
 ### Skill Library Candidates
 
 Create skills for:
+
 - `socratic-testing-eval`: Standardized benchmark prompts across platforms
 - `taxonomy-interpreter`: Parse and evaluate Bloom's/SOLO rubric applications  
 - `pedagogical-content-discovery`: Agent-readable-web extension for educational content domains
@@ -187,6 +193,7 @@ Create skills for:
 ### Long-Term Vision
 
 Extend agent-readable-web thesis from **technical sites** to **mixed-domain knowledge bases**:
+
 - Research repositories (papers, lecture notes)
 - Educational platforms (exams, assessments)  
 - Professional development content
@@ -196,11 +203,12 @@ The Socratic testing platform validates that structured discovery mechanisms tra
 ---
 
 **Related Artifacts**:
+
 - [agent-readable-white-paper.pdf](paper/agent-readable-web-whitepaper.pdf)
 - [Final Report](report/final-report.md)
 - [Discovery Landscape Notes](report/discovery-landscape-notes.md)
 
 **Citation**:  
-Mikhelson, I. (2026). *Socratic Testing Enabled by AI*. Northwestern Engineering Magazine, Fall 2026. https://www.mccormick.northwestern.edu/magazine/fall-2026/socratic-testing-enabled-by-ai/
+Mikhelson, I. (2026). *Socratic Testing Enabled by AI*. Northwestern Engineering Magazine, Fall 2026. <https://www.mccormick.northwestern.edu/magazine/fall-2026/socratic-testing-enabled-by-ai/>
 
 <!-- project: gitlab.com/thedevilsvoice/openclaw -->

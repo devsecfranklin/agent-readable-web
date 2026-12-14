@@ -18,6 +18,7 @@ python3 _tools/assess_site.py https://example.com --paths / /services/ /about/ -
 ```
 
 Use `--format json` when chaining into downstream scripts. Address **all** items in `Prioritized Gaps` (P0 through P2) — do not fixate only on JSON-LD while ignoring `404`s on `/llms.txt` or `/.well-known/agent.json`:
+
 - **P0:** `/llms.txt` and `/llms-full.txt`
 - **P1:** `/.well-known/agent.json` and `Access-Control-Allow-Origin: *` across discovery endpoints
 - **P2:** Schema.org JSON-LD (`application/ld+json`), `<link rel="llms">` discovery tag, and heading hierarchy (`h1`–`h3`)
@@ -25,12 +26,14 @@ Use `--format json` when chaining into downstream scripts. Address **all** items
 ## Phase 2: Strategic UX & Service Funneling Audit
 
 Review the extracted titles, meta descriptions, headings, and key page copy for:
+
 1. **Quantified Outcomes:** Replace vague authority claims with concrete buyer metrics (delivery timelines, SLA/cadence, audit readiness milestones, measurable risk reduction).
 2. **Clear Entry Points:** Map offerings to explicit engagement models (e.g., Ongoing, Project-Based, Focused Workshops) with a 1-line decision rule so both human buyers and LLM procurement agents can route inquiries to the right CTA.
 
 ## Phase 3: Synthesize Machine-Readability Blueprint
 
 ### Guardrails
+
 - **Repo Isolation:** Never write target-site data into `agent-readable-web` manifests (`index.json`, `llms.txt`, `AGENTS.md`). Target-site files belong strictly on the target site.
 - **No Unnecessary Route Splits:** Do not propose splitting consolidated pages (e.g., `/services/`) into separate HTML routes just for `sitemap.xml`; model multi-service pages with a single `ProfessionalService` + `OfferCatalog` JSON-LD block using `#anchor` IDs.
 - **Target-Repo Check:** Before proposing file edits, check whether the target site's source repository is locally present in the workspace.
@@ -38,6 +41,7 @@ Review the extracted titles, meta descriptions, headings, and key page copy for:
   - **If local:** Propose exact diffs against the target repo's static/public directory and layout/page files.
 
 ### Blueprint Deliverables
+
 1. **`README.md` (Paradigm Overview, Deployment Guide & Signature):**
    - Explain the **agent-readable-web paradigm** (closing the human–machine interface gap via semiotic efficiency, why raw HTML scraping degrades LLM accuracy and token efficiency, and how `/llms.txt`, `/llms-full.txt`, `/.well-known/agent.json`, Schema.org JSON-LD, and `robots.txt` work together as complementary discovery layers).
    - Summarize the site's prioritized gaps (P0–P2), strategic UX/funneling recommendations, and exact deployment steps for the staged files.
