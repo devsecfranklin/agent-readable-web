@@ -8,7 +8,7 @@
 
 ## Problem Statement
 
-The Evil Martians study found ~73% of LLM traffic reads raw HTML. Both our `llms.txt` research and Chrome's Modern Web Guidance share the same bottleneck: **they require sites to proactively publish machine-readable content**. Adoption won't scale if every site owner has to write scaffolding by hand.
+The Evil Martians analysis notes that consumer LLM browsing agents still read raw HTML by default. Both our `llms.txt` research and Chrome's Modern Web Guidance share the same bottleneck: **they require sites to proactively publish machine-readable content**. Adoption won't scale if every site owner has to write scaffolding by hand.
 
 This issue proposes a **"default scaffolding"** approach — machine-readable manifests that appear on *any* site with zero ongoing effort from the owner.
 
@@ -64,7 +64,7 @@ Mirrors how `<link rel="icon">` works for browsers — zero effort from the user
 
 ### 4. Universal Cache/Mirror Layer
 
-For sites that don't or can't serve scaffolding (the remaining ~73% problem):
+For sites that don't or can't serve scaffolding (the remaining uninstrumented-HTML problem):
 
 - Community-crawled mirror that auto-generates `llms.json` on demand
 - Response header: `Machine-Readable: https://mirror.example.org/cached/sha256:...`
@@ -133,7 +133,7 @@ Measure: LLM comprehension accuracy, token efficiency, hallucination rate, time-
 
 ## References
 
-- Evil Martians LLM research: ~73% raw HTML read rate
+- Evil Martians `llms-visibility`: consumer browsing agents default to raw HTML reads
 - Chrome Modern Web Guidance v1.0: [blog post](https://developer.chrome.com/blog/modern-web-guidance-v1) — shares our bottleneck but solves it differently (pushed skills vs. pulled manifests)
 - Our current `llms.txt` research: [Issue #1](https://github.com/Nate-win4/Honors-Project/issues/1), [Issue #3](https://github.com/Nate-win4/Honors-Project/issues/3) — MWG comparison
 - PWAs for reference: `<link rel="manifest">` pattern that solved the same problem for service workers

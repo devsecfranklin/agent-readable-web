@@ -23,7 +23,7 @@ Prompt:
 > "Fetch `https://www.bitsmasher.net/.well-known/agent.json` and `https://www.bitsmasher.net/llms.txt`.
 > Summarize the operational endpoints, available research tracks, and autonomous agent capabilities."
 
-*Expected Outcome:* Model ingests the ~2.2 KB JSON manifest and ~6.4 KB plain text catalog,
+*Expected Outcome:* Model ingests the ~2.2 KB JSON manifest and ~6.6 KB plain text catalog,
 extracting machine readability research and capability declarations in a single step.
 
 ---
