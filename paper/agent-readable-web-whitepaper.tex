@@ -191,10 +191,11 @@ Rather than relying on a single file format, Bitsmasher publishes a layered disc
 
 Machine readability degrades rapidly when secondary feeds drift out of sync with published HTML. Bitsmasher enforces two operational invariants:
 \begin{enumerate}
-    \item \textbf{The Parity Gate:} In the \cpath{bitsmasher.net} site deployment repository (external to this research archive, which uses \cpath{\_tools/links.py} and \cpath{\_tools/index.py}), build validation scripts (\cpath{build-llms-full.py} and \cpath{validate\_machine\_files.py}) assert strict synchronization across published layers:
+    \item \textbf{The Parity Gate:} In the \cpath{bitsmasher.net} site deployment repository (external to this research archive, which uses \cpath{\_tools/links.py}, \cpath{\_tools/index.py}, and \cpath{\_tools/assess\_site.py}), build validation scripts (\cpath{build-llms-full.py} and \cpath{validate\_machine\_files.py}) assert strict synchronization across published layers:
     \[
         \text{Disk Files} \equiv \texttt{index.json} \equiv \text{DOM Cards} \equiv \text{RSS Feed}.
     \]
+    \item \textbf{Automated Site Assessment Tooling:} To operationalize external audits without LLM guesswork, the repository provides a zero-dependency Python scanner (\cpath{\_tools/assess\_site.py}) paired with a 4-phase runbook (\cpath{skills/site-assessment/SKILL.md}). The scanner probes discovery endpoints, edge CORS/MIME headers, \code{robots.txt} AI-crawler directives, soft-404 HTML fallbacks, \code{<h1>}/\code{<main>} landmarks, and Schema.org JSON-LD blocks, emitting prioritized P0--P2 gap reports and staged deployment bundles.
     \item \textbf{The No-Git Law:} Autonomous lab agents are confined to local workspace scratchpads where they may lint, compile, and validate artifacts, but are prohibited from executing \code{git commit} or \code{git push} directly. Human-in-the-loop review remains the immutable trust boundary prior to production deployment.
 \end{enumerate}
 
@@ -358,7 +359,8 @@ This working draft reflects a qualitative, consumer-interface evaluation ($N=24$
 \begin{itemize}
     \item \textbf{Multi-Provider Cloud API Harness:} Building on our local repository dogfooding benchmark (Table~\ref{tab:dogfood}), instrumenting REST API calls across OpenAI, Anthropic, and Google endpoints to capture cross-provider token reductions and latency percentiles (P50/P95) at scale.
     \item \textbf{Upstream vs.\ Downstream Comparison:} Extending our comparative analysis to Chrome Modern Web Guidance~v1~\cite{walton2026mwg} and \cpath{docs/chrome-modern-web-guidance-comparison.md} to formalize how upstream code-generation guidance complements downstream discovery manifests.
-    \item \textbf{Automated Audit Hygiene:} Resolving minor production drift identified during our repository audit (such as harmonizing duplicate \code{agent-discovery/SKILL.md} endpoints and validating Markdown code fences automatically in CI).
+    \item \textbf{Automated Audit Hygiene:} Building on the CI Markdown-lint and manifest-parity gates already active in this repository, harmonizing duplicate \code{agent-discovery/SKILL.md} endpoints and scaling external site audits with \cpath{\_tools/assess\_site.py}.
+    \item \textbf{Cross-Domain Pedagogical Evaluation:} Extending structured-discovery evaluation from technical sites to educational and conversational assessment domains (\cpath{SOCRATIC-TESTING-COMPARISON.md}), comparing Bloom/SOLO taxonomy rubrics with \code{llms.txt}/\code{index.json} schemas.
 \end{itemize}
 
 %%% SECTION 8 %%%
