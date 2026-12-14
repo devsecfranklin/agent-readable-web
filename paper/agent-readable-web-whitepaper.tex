@@ -64,54 +64,34 @@ Crucially, production telemetry tempers naive optimism about standalone Markdown
 
 \subsection{Upstream Code Guidance vs.\ Downstream Content Discovery}
 
-As summarized in Table~\ref{tab:positioning} (synthesizing \cpath{docs/chrome-modern-web-guidance-comparison.md}), the broader agent-web ecosystem splits along two complementary axes: \textbf{site-published maps} (hosted by the website owner to give visiting agents an authoritative, low-token orientation) versus \textbf{agent-carried skills} (installed inside the agent harness to supply general web-platform expertise across any site). Chrome's Modern Web Guidance~v1.0~\cite{walton2026mwg} exemplifies the upstream skill model---embedding $280$ modern web features across Baseline-backed APIs via \code{search}, \code{retrieve}, and \code{legacy-scan} workflows while pruning boilerplate that models already know. Conversely, \code{agent-readable-web} targets downstream content consumption, while adjacent systems such as Hermes~Agent (\code{agentskills.io}-compatible persistent skills) and LLM-Website-Generator (zero-setup prompt-to-HTML previews) address cross-session skill retention and direct UI synthesis.
+As summarized in Table~\ref{tab:positioning} (synthesizing \cpath{docs/chrome-modern-web-guidance-comparison.md}), the broader agent-web ecosystem splits along two complementary axes: \textbf{site-published maps} (hosted by the website owner to give visiting agents an authoritative, low-token orientation) versus \textbf{agent-carried skills} (installed inside the agent harness to supply general web-platform expertise across any site). Chrome's Modern Web Guidance~v1.0~\cite{walton2026mwg} exemplifies the upstream skill model---embedding modern web features across Baseline-backed APIs via \code{search}, \code{retrieve}, and \code{legacy-scan} workflows while pruning boilerplate that models already know. Conversely, \code{agent-readable-web} targets downstream content consumption.
 
 \begin{table}[t]
 \centering
-\caption{Positioning: Site-Published Maps vs.\ Agent-Carried Skills.}
+\caption{Positioning: Upstream Skills vs.\ Downstream Site Maps.}
 \label{tab:positioning}
 \scriptsize
 \begin{tabular}{@{}p{2.2cm}p{1.9cm}p{3.9cm}@{}}
 \toprule
 \textbf{Approach} & \textbf{Direction} & \textbf{Primary Mechanism \& Scope} \\
 \midrule
-Chrome MWG~v1.0~\cite{walton2026mwg} & Upstream (code gen.) & Agent-installed skills ($280$ web features, Baseline data, boilerplate pruning) \\
+Chrome MWG~v1.0~\cite{walton2026mwg} & Upstream (code gen.) & Agent-installed skills (Baseline APIs, boilerplate pruning) \\
 \texttt{agent-readable-web} & Downstream (reading) & Site-published \code{llms.txt}, \code{index.json}, \code{SKILL.md}, and semantic HTML \\
-Hermes~Agent & Agent memory & Persistent \code{agentskills.io} skill library and cross-session recall \\
-LLM-Website-Gen. & Direct UI synthesis & Zero-setup prompt-to-HTML/Tailwind with live preview \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Comparing these approaches highlights two structural trade-offs. First, site-published manifests face a ``push-model'' adoption bottleneck (Evil Martians' $\sim 73\%$ HTML-only traffic finding~\cite{evilmartians_llms_visibility}), whereas agent-carried skills work immediately across any domain but lack site-specific ground truth. Second, they differ in \emph{trust authority}: MWG is curated by browser engineers, whereas \code{llms.txt} is self-asserted by site owners, reinforcing the need for independent retrieval verification.
+Comparing these approaches highlights two structural trade-offs. First, site-published manifests face a ``push-model'' adoption bottleneck (consistent with Evil Martians' observation that consumer browsing agents still fetch rendered HTML by default~\cite{evilmartians_llms_visibility}), whereas agent-carried skills work immediately across any domain but lack site-specific ground truth. Second, they differ in \emph{trust authority}: MWG is curated by browser engineers, whereas \code{llms.txt} is self-asserted by site owners, reinforcing the need for independent retrieval verification.
 
 \subsection{Industry Landscape: Edge Negotiation, NLWeb, WebMCP \& A2A}
 
-Beyond static manifests, four active industry initiatives (Table~\ref{tab:industry_landscape}) address adjacent layers of the agent-ready web stack:
+Beyond static manifests, four active industry initiatives address adjacent layers of the agent-ready web stack:
 \begin{itemize}
     \item \textbf{Edge Content Negotiation (Cloudflare):} Cloudflare's \emph{Markdown for Agents}~\cite{cloudflare_markdown_agents} intercepts \code{Accept: text/markdown} requests at the CDN edge, strips HTML chrome, and returns clean Markdown with \code{x-markdown-tokens} and \code{Vary: Accept} headers---directly operationalizing semi-automated Markdown parity without requiring manual \code{/llms.txt} authoring. (Where origins serve directly via \code{nginx}, such as \cpath{bitsmasher.net}, equivalent content negotiation can be implemented at the reverse-proxy layer.)
     \item \textbf{Conversational Metadata Bridge (Microsoft NLWeb):} \code{NLWeb}~\cite{microsoft_nlweb} converts existing Schema.org and RSS feeds into conversational endpoints that natively expose Model Context Protocol (MCP) servers, lowering adoption friction on brownfield sites while remaining bounded by existing metadata quality.
     \item \textbf{Browser-Side Tool Registration (W3C WebMCP):} \code{WebMCP}~\cite{w3c_webmcp} provides a client-side JavaScript API for pages to register declarative and imperative tools directly with browser-based agents, replacing fragile DOM click-actuation.
     \item \textbf{Cross-Agent Discovery (Google A2A \& \code{agentskills.io}):} Google's Agent2Agent (A2A) protocol~\cite{google_a2a} standardizes inter-agent delegation via \code{/.well-known/agent-card.json} (evolving from early \code{/.well-known/agent.json} drafts), complementing portable \code{SKILL.md} workflows~\cite{agentskills_spec} that govern \emph{how} an agent reasons over domain tasks.
 \end{itemize}
-
-\begin{table}[t]
-\centering
-\caption{Industry Initiatives Across the Agent-Ready Web Stack (v1.1).}
-\label{tab:industry_landscape}
-\scriptsize
-\begin{tabular}{@{}p{2.2cm}p{1.9cm}p{3.9cm}@{}}
-\toprule
-\textbf{Initiative} & \textbf{Stack Layer} & \textbf{Mechanism \& Role} \\
-\midrule
-Cloudflare Markdown~\cite{cloudflare_markdown_agents} & Edge / Readability & \code{Accept: text/markdown} HTML stripping at CDN edge \\
-Microsoft NLWeb~\cite{microsoft_nlweb} & Query / Metadata & Schema.org + RSS exposed as conversational MCP server \\
-W3C WebMCP~\cite{w3c_webmcp} & Browser Action & JS API registering interactive DOM tools for agents \\
-Google A2A~\cite{google_a2a} & Capability / Coord. & \code{/.well-known/agent-card.json} + HTTPS/JSON-RPC \\
-Anthropic MCP / \code{SKILL.md}~\cite{agentskills_spec} & Tool \& Procedure & Universal tool connectors (MCP) + scoped \code{SKILL.md} workflows \\
-\bottomrule
-\end{tabular}
-\end{table}
 
 %%% SECTION 3 %%%
 \section{Testbed Architecture: \texttt{bitsmasher.net}}
@@ -141,7 +121,7 @@ Rather than relying on a single file format, Bitsmasher publishes a layered disc
 
     % Left column: Single Source of Truth centered vertically
     \coordinate (midleft) at ($(agentjson.west)!0.5!(robotshtml.west)$);
-    \node[gatebox, left=1.05cm of midleft, text width=3.3cm] (ssot) {\textbf{Single Source of Truth}\\Static Repo + Parity Gate\\(\texttt{Disk == JSON == DOM == RSS})};
+    \node[gatebox, left=1.05cm of midleft, text width=3.3cm] (ssot) {\textbf{Single Source of Truth}\\Static Repo + Parity Gate\\(\texttt{Disk == JSON == DOM})};
 
     % Right column: Live vs No-Retrieval consumers with clean vertical gap
     \coordinate (midright) at ($(agentjson.east)!0.5!(robotshtml.east)$);
@@ -180,23 +160,23 @@ Rather than relying on a single file format, Bitsmasher publishes a layered disc
 {\scriptsize\nolinkurl{/.well-known/agent.json}} & JSON (\texttt{\scriptsize feed+json}) & $2{,}201\,\text{B}$ & Landscape & Universal agent capability manifest (Nostr, MCP, feeds) \\
 {\scriptsize\nolinkurl{/llms.txt}} & Markdown (\texttt{\scriptsize text/plain}) & $6{,}589\,\text{B}$ & Empirical & Curated site catalog across research, lab, training, courses \\
 {\scriptsize\nolinkurl{/llms-full.txt}} & Plaintext / Markdown & $663\,\text{B}$ & Empirical & Consolidated plaintext sample (2 Aug~2026 research updates) \\
-{\scriptsize\nolinkurl{/research/index.json}} & JSON Feed~v1.1 (\texttt{\scriptsize feed+json}) & Dynamic & Empirical & Structured research index with titles, URLs, tags, summaries \\
+{\scriptsize\nolinkurl{/research/index.json}} & JSON Feed~v1.1 (\texttt{\scriptsize feed+json}) & $70{,}448\,\text{B}$ & Empirical & Structured research index with titles, URLs, tags, summaries \\
 {\scriptsize\nolinkurl{/robots.txt}} & RFC~9309 (\texttt{\scriptsize text/plain}) & $406\,\text{B}$ & Empirical & Crawler allow/disallow directives and \texttt{\scriptsize sitemap.xml} pointer \\
 {\scriptsize\nolinkurl{/research/skills/agent-discovery/SKILL.md}} & Markdown (\texttt{\scriptsize text/markdown}) & $1{,}707\,\text{B}$ & Landscape & Agent runbook defining DOM standards, headers, and audit suite \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-\subsection{Operational Governance: Parity Gate \& No-Git Law}
+\subsection{Operational Governance: Parity Gate \& Deployment Boundary}
 
-Machine readability degrades rapidly when secondary feeds drift out of sync with published HTML. Bitsmasher enforces two operational invariants:
+Machine readability degrades rapidly when secondary feeds drift out of sync with published HTML. Bitsmasher enforces three operational invariants:
 \begin{enumerate}
     \item \textbf{The Parity Gate:} In the \cpath{bitsmasher.net} site deployment repository (external to this research archive, which uses \cpath{\_tools/links.py}, \cpath{\_tools/index.py}, and \cpath{\_tools/assess\_site.py}), build validation scripts (\cpath{build-llms-full.py} and \cpath{validate\_machine\_files.py}) assert strict synchronization across published layers:
     \[
-        \text{Disk Files} \equiv \texttt{index.json} \equiv \text{DOM Cards} \equiv \text{RSS Feed}.
+        \text{Disk Files} \equiv \texttt{index.json} \equiv \text{DOM Cards}.
     \]
     \item \textbf{Automated Site Assessment Tooling:} To operationalize external audits without LLM guesswork, the repository provides a zero-dependency Python scanner (\cpath{\_tools/assess\_site.py}) paired with a 4-phase runbook (\cpath{skills/site-assessment/SKILL.md}). The scanner probes discovery endpoints, edge CORS/MIME headers, \code{robots.txt} AI-crawler directives, soft-404 HTML fallbacks, \code{<h1>}/\code{<main>} landmarks, and Schema.org JSON-LD blocks, emitting prioritized P0--P2 gap reports and staged deployment bundles.
-    \item \textbf{The No-Git Law:} Autonomous lab agents are confined to local workspace scratchpads where they may lint, compile, and validate artifacts, but are prohibited from executing \code{git commit} or \code{git push} directly. Human-in-the-loop review remains the immutable trust boundary prior to production deployment.
+    \item \textbf{Human-in-the-Loop Deployment Gate:} Autonomous agents lint, validate, and stage changes in isolated scratchpads or feature branches, while protected-branch rules and human review remain the trust boundary prior to merging into production (\code{main}).
 \end{enumerate}
 
 Edge serving contracts require explicit MIME typing (\code{application/feed+json} for JSON Feeds, \code{text/markdown} for skill files), permissive CORS (\code{Access-Control-Allow-Origin: *}), and short revalidation windows (\code{max-age=3600}). The verification box below shows the pre- and post-deploy audit loop defined in \code{agent-discovery/SKILL.md}.
