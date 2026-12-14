@@ -87,6 +87,7 @@ Write your analysis as a markdown file in `phase-4-synthesis/comparative-mwg-ana
 | **LLM-Website-Generator** *(yuzaiakira)* | Direct-to-user generation | Zero-setup prompt → HTML/Tailwind conversion with live preview and multi-provider switching |
 
 ### Key Takeaways for `agent-readable-web`
+
 1. **Token Pruning Alignment:** MWG's explicit pruning of lowest-common-denominator content reinforces our semiotic-efficiency argument for concise `llms.txt` / `index.json` manifests.
 2. **Skill Persistence (`agentskills.io`):** Hermes's persistent skill pattern complements our `SKILL.md` discovery architecture (`bitsmasher.net/research/skills/`).
 3. **Operational Scope Boundary:** MWG targets **frontend HTML/CSS/JS codebases** (e.g., `bitsmasher.net` static web assets on `wonderland`), whereas `agent-readable-web` houses research manuscripts, benchmarks, and discovery manifests.
