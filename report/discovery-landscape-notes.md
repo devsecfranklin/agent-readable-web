@@ -31,11 +31,13 @@ These serve different purposes: **JSON feeds and `llms.txt` help an agent find a
 ## Reference Ecosystem Patterns
 
 ### 1. `llms.txt` — Curated Website Discovery
+
 - **Resource:** [Specification and examples](https://llmstxt.org/) *(Start here)*
 - **Summary:** The closest match to the content-discovery problem. It proposes a short Markdown overview that links agents to relevant pages and more detailed Markdown resources. It also describes `rel="alternate"` links and HTTP headers for discovering clean versions of pages.
 - **What to borrow:** A compact site map, page descriptions, explicit priorities, and links to clean source content.
 
 ### 2. `agents.txt` — Capability Discovery
+
 ![agents.txt capability discovery overview](../images/landscape-agents-txt.jpg)
 
 - **Resource:** [Specification on GitHub](https://github.com/agents-txt/agents-txt)
@@ -43,6 +45,7 @@ These serve different purposes: **JSON feeds and `llms.txt` help an agent find a
 - **What to borrow:** Separate content discovery from interaction capabilities. Don't make the skill file carry every piece of metadata itself.
 
 ### 3. HERALD — Unified Discovery Generation
+
 ![HERALD unified discovery generation overview](../images/landscape-herald.jpg)
 
 - **Resource:** [GitHub repository](https://github.com/agents-txt/herald)
@@ -50,6 +53,7 @@ These serve different purposes: **JSON feeds and `llms.txt` help an agent find a
 - **What to borrow:** Generate the catalog, skill links, and page summaries from a common source of truth.
 
 ### 4. `llms-visibility` — Practical Implementation Techniques
+
 ![Evil Martians llms-visibility skill overview](../images/landscape-llms-visibility.jpg)
 
 - **Resource:** [GitHub skill (`SKILL.md`)](https://github.com/evilmartians/agent-skills/blob/main/skills/llms-visibility/SKILL.md)
@@ -57,6 +61,7 @@ These serve different purposes: **JSON feeds and `llms.txt` help an agent find a
 - **What to borrow:** Precise technical instructions, explicit edge cases, and verifiable implementation checks.
 
 ### 5. June — Connected Discovery Resources
+
 ![June connected discovery resources overview](../images/landscape-june.jpg)
 
 - **Resource:** [Built-in `llms.txt` documentation](https://june.build/docs/features-llms-txt)

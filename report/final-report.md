@@ -90,16 +90,19 @@ After reviewing all four files, I noticed that each AI platform had a different 
 ### What Each Platform Was Missing
 
 #### Duck AI
+
 Duck AI's biggest weakness was its inability to retrieve the actual contents of most of the files. It consistently explained what each file was designed to do, but it did not provide much information about the specific contents of Bitsmasher. This made its answers less useful for understanding the individual website.
 
 However, Duck AI was also the most cautious. It regularly acknowledged what it could not verify instead of presenting assumptions as confirmed information.
 
 #### ChatGPT
+
 ChatGPT provided a good balance between technical explanations and understandable language. It was particularly useful when discussing the actual research projects and website content, especially with `llms-full.txt` and `robots.txt`.
 
 Its biggest limitation was that it sometimes provided specific information without making it clear how that information had been verified. It also had a small inconsistency when answering the follow-up question about `llms.txt`, as it discussed `llms-full.txt` instead.
 
 #### Gemini
+
 Gemini provided the most technical explanations and went beyond simply describing what the files contained. It discussed concepts such as RAG systems, token efficiency, automated publishing pipelines, and machine-readable architecture.
 
 However, Gemini sometimes went further than the available evidence supported. For example, it described `llms-full.txt` as providing an entire knowledge base that an AI could ingest in one pass. Although this explains the intended benefit of the format, the actual completeness and contents of Bitsmasher's file were not fully verified. It also made assumptions about the website's architecture based on the presence of these files.
@@ -128,15 +131,18 @@ This showed me that comparing AI platforms involves more than looking at which a
 
 There were several important takeaways from this experiment.
 
-### 1. The same prompt can produce very different answers.
+### 1. The same prompt can produce very different answers
+
 Even though I gave all three platforms identical questions, their responses varied significantly. Duck AI generally kept its answers simple, ChatGPT provided a mixture of general and specific information, and Gemini explored more advanced technical concepts.
 
-### 2. More detail does not always mean more accuracy.
+### 2. More detail does not always mean more accuracy
+
 Gemini often provided the most detailed explanations, but some of its statements went beyond what it had actually verified. ChatGPT also provided specific website information while acknowledging limitations in accessing certain files. Duck AI was less detailed but more consistent about identifying what it could not confirm.
 
 This was probably the most important finding because it shows why AI-generated information should not automatically be treated as fact.
 
-### 3. Website files serve different purposes.
+### 3. Website files serve different purposes
+
 The four files I examined are related, but they do not all accomplish the same thing.
 
 - `llms.txt` helps AI systems discover important website information.
@@ -146,10 +152,12 @@ The four files I examined are related, but they do not all accomplish the same t
 
 Together, these files can make a website easier for both traditional search engines and modern AI systems to navigate and understand.
 
-### 4. Access to information affects the quality of an answer.
+### 4. Access to information affects the quality of an answer
+
 One of the biggest differences between the platforms was whether they could retrieve the actual files. When an AI could not access a file, it generally relied on its existing knowledge of the file format and explained what the file would normally contain.
 
 This creates a difference between explaining what a file is supposed to do and explaining what a particular file actually contains.
 
-### 5. AI platforms approach technical information differently.
+### 5. AI platforms approach technical information differently
+
 Gemini demonstrated a stronger focus on technical concepts and how the files could be incorporated into larger AI systems. ChatGPT was effective at explaining the information in a way that was easier to understand, while Duck AI focused more on the basic functions and limitations of the files.

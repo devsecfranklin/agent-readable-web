@@ -8,7 +8,8 @@ Research on web-native machine readability, semiotic efficiency, and empirical L
 |---|---|
 | `stages/` | 4-stage research pipeline (`01_trace` through `04_manifests`) |
 | `_shared/` | factory: governance & epistemic rules ([research-standards.md](_shared/research-standards.md)) |
-| `_tools/` | validation scripts (`links.py`, `index.py`) |
+| `_tools/` | validation and assessment scripts (`links.py`, `index.py`, `assess_site.py`) |
+| `skills/` | reusable agent skills (e.g., `site-assessment/SKILL.md`) |
 | `benchmark/`, `data/` | evaluation harness (`api_harness.py`), empirical traces, immutable `.docx` submissions |
 | `report/`, `paper/`, `slides/` | Markdown reports, LaTeX whitepaper, Beamer deck |
 | `docs/` | forward-looking proposals and work plans |

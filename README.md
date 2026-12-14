@@ -36,15 +36,16 @@ The broader theoretical motivation stems from **pasigraphy** and **semiotic effi
 
 | # | File | Purpose | Live URL |
 |---|------|---------|----------|
-| 1 | `llms.txt` | Curated site overview and discovery guide for LLMs | https://www.bitsmasher.net/llms.txt |
-| 2 | `llms-full.txt` | Consolidated full-text documentation feed | https://www.bitsmasher.net/llms-full.txt |
-| 3 | `index.json` | Machine-readable structured research catalog | https://www.bitsmasher.net/research/index.json |
-| 4 | `robots.txt` | Automated crawler access rules and sitemap pointer | https://www.bitsmasher.net/robots.txt |
+| 1 | `llms.txt` | Curated site overview and discovery guide for LLMs | <https://www.bitsmasher.net/llms.txt> |
+| 2 | `llms-full.txt` | Consolidated full-text documentation feed | <https://www.bitsmasher.net/llms-full.txt> |
+| 3 | `index.json` | Machine-readable structured research catalog | <https://www.bitsmasher.net/research/index.json> |
+| 4 | `robots.txt` | Automated crawler access rules and sitemap pointer | <https://www.bitsmasher.net/robots.txt> |
 
 Additional reference artifacts surveyed in the discovery landscape phase:
-- Human-facing research index: https://www.bitsmasher.net/research/
-- Skills JSON feed: https://www.bitsmasher.net/research/skills/index.json
-- Agent instruction pattern (`SKILL.md`): https://www.bitsmasher.net/research/skills/agent-discovery/SKILL.md
+
+- Human-facing research index: <https://www.bitsmasher.net/research/>
+- Skills JSON feed: <https://www.bitsmasher.net/research/skills/index.json>
+- Agent instruction pattern (`SKILL.md`): <https://www.bitsmasher.net/research/skills/agent-discovery/SKILL.md>
 
 ---
 
@@ -63,6 +64,7 @@ Additional reference artifacts surveyed in the discovery landscape phase:
 - **Retrieval gates answer quality:** Platforms unable to fetch a live file fell back to generic explanations of what the format *typically* contains rather than what Bitsmasher's file actually contained.
 
 Read the full write-ups, white paper draft, and presentation:
+
 - **[White Paper Draft PDF](paper/agent-readable-web-whitepaper.pdf)** ([LaTeX source](paper/agent-readable-web-whitepaper.tex) | [BibTeX](paper/mybib.bib) | [Makefile](paper/Makefile)) — *Engineering the Agent-Readable Web* (5-page two-column working draft, v0.1)
 - **[Final Report](report/final-report.md)** — Empirical comparison of Duck AI, ChatGPT, and Gemini across all 4 files
 - **[Discovery Landscape & Pattern Notes](report/discovery-landscape-notes.md)** — Phase 1 survey of `llms.txt`, `agents.txt`, HERALD, Evil Martians `llms-visibility`, and June

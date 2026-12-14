@@ -36,6 +36,8 @@
 ## Agent Skills & Documentation
 - [Project Overview](README.md): Research questions, testbed artifacts, and summary of empirical findings.
 - [Agent Discovery Skill](SKILL.md): Reusable `SKILL.md` runbook for auditing web-native machine readability, DOM standards, edge headers, and verification loops.
+- [Site Assessment Skill](skills/site-assessment/SKILL.md): Reusable 4-phase workflow for auditing any website's UX funnel and machine-readability posture via `_tools/assess_site.py`.
+- [Site Assessment CLI](_tools/assess_site.py): Python standard-library scanner for discovery endpoints, edge headers, sitemap URLs, headings, and JSON-LD.
 - [Agent Governance Contract](AGENTS.md): Repository guardrails for coding and research agents (semantic boundaries, immutable archives, manifest parity).
 
 ## Machine-Readable Manifests

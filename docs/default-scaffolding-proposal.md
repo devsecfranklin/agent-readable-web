@@ -21,6 +21,7 @@ This issue proposes a **"default scaffolding"** approach — machine-readable ma
 A lightweight generator runs on the server and produces a live, aggregated manifest from whatever content already exists — no manual writing required.
 
 Each entry includes:
+
 - Canonical URL
 - Title + auto-generated summary (from heading structure, meta tags)
 - Content type (`article`, `documentation`, `product-page`)
@@ -64,6 +65,7 @@ Mirrors how `<link rel="icon">` works for browsers — zero effort from the user
 ### 4. Universal Cache/Mirror Layer
 
 For sites that don't or can't serve scaffolding (the remaining ~73% problem):
+
 - Community-crawled mirror that auto-generates `llms.json` on demand
 - Response header: `Machine-Readable: https://mirror.example.org/cached/sha256:...`
 - Agents hitting the original URL with no scaffolding know to check the mirror
@@ -100,6 +102,7 @@ For the bitsmasher testbed, we'd pre-generate and ship scaffolding for all pages
 ### Proposed Experiment on bitsmasher.net
 
 Run Phase 4 evaluations with all three configurations:
+
 1. Manual `llms.txt` only (baseline from Issue #1)
 2. Auto-generated `/.well-known/llms.json` only
 3. Both together — **the predicted winner**
