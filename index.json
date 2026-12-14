@@ -20,7 +20,7 @@
     {
       "id": "agent-readable-web-whitepaper",
       "url": "paper/agent-readable-web-whitepaper.pdf",
-      "title": "Engineering the Agent-Readable Web (Working Draft v0.1)",
+      "title": "Engineering the Agent-Readable Web (v1.1)",
       "date_published": "2026-12-02T00:00:00Z",
       "summary": "Co-authored technical white paper synthesizing the bitsmasher.net discovery architecture, 24-prompt cross-platform LLM evaluation, and enterprise agent-readiness blueprint.",
       "keywords": [

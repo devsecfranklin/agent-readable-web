@@ -51,7 +51,7 @@ Write a comparison-and-contrast analysis addressing the following questions:
 ### 5. Key Findings to Address
 
 1. **Competition vs. complementarity** — Is MWG a threat to standalone `llms.txt` approaches, or do they serve different layers of the agent stack?
-2. **The "push model" problem** — Both our work and MWG assume sites *proactively* publish machine-readable content. The Evil Martians finding (~73% of LLM traffic reads raw HTML) means neither approach reaches its full potential unless adoption scales.
+2. **The "push model" problem** — Both our work and MWG assume sites *proactively* publish machine-readable content. Because consumer LLM browsing agents still read raw HTML by default (Evil Martians), neither approach reaches its full potential unless adoption scales.
 3. **Trust and curation** — MWG's value is Google/browser-engineer curation. `llms.txt` entries are authored by site owners (potential bias). How does this affect reliability?
 
 ---
@@ -81,7 +81,7 @@ Write your analysis as a markdown file in `phase-4-synthesis/comparative-mwg-ana
 
 | Approach | Direction | Key Differentiator |
 | :--- | :--- | :--- |
-| **Chrome MWG (v1.0)** | Upstream (*generating* code) | Browser-vendor authority across **280 modern web features**; token-optimized guidelines (`search`, `retrieve`, `legacy-scan`) that prune boilerplate models already know |
+| **Chrome MWG (v1.0)** | Upstream (*generating* code) | Browser-vendor authority across **Baseline-backed modern web features**; token-optimized guidelines (`search`, `retrieve`, `legacy-scan`) that prune boilerplate models already know |
 | **`agent-readable-web`** | Downstream (*consuming* web content) | `llms.txt` / `index.json` / `SKILL.md` discovery, semantic HTML dual-surface parity, and empirical LLM retrieval evaluation |
 | **Hermes Agent** *(Nous Research)* | Self-improving agent memory | Persistent skill library (`agentskills.io` compatible), cross-session recall, and autonomous skill creation after complex tasks |
 | **LLM-Website-Generator** *(yuzaiakira)* | Direct-to-user generation | Zero-setup prompt → HTML/Tailwind conversion with live preview and multi-provider switching |
