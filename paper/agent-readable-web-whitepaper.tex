@@ -21,7 +21,7 @@
     \vspace{4pt}
     \begin{quote}
         \small
-        \noindent\textbf{\color{darkblue}Abstract---}As commercial large language models (LLMs) and autonomous agents increasingly mediate how users discover and synthesize technical documentation, traditional human-first websites impose a severe \emph{agent tax}: models must parse hundreds of kilobytes of layout HTML, CSS, and client-side scripts to extract a handful of domain facts. This white paper examines the architecture and empirical performance of web-native machine discovery surfaces deployed on a live technical research site (\cpath{www.bitsmasher.net}), including \code{/.well-known/agent.json} ($2{,}201\,\text{B}$), \code{/llms.txt} ($6{,}394\,\text{B}$), \code{/llms-full.txt}, \code{/research/index.json} (JSON Feed~v1.1), \code{/research/skills/agent-discovery/SKILL.md} ($1{,}707\,\text{B}$), and \code{/robots.txt}. Drawing on a Fall~2026 empirical evaluation comparing three commercial AI platforms---Duck~AI, ChatGPT, and Gemini---across four live discovery files ($24$ standardized prompts), we analyze how retrieval capability, format semantics, and epistemic calibration interact in practice. Our results establish five operational takeaways: (1)~identical prompts yield sharply divergent depth across platforms; (2)~technical verbosity does not guarantee verified accuracy, with Gemini offering the richest architectural framing while occasionally extrapolating beyond verified file contents and Duck~AI remaining most cautious about unverified claims; (3)~ChatGPT delivered the strongest balance of verified site-specific evidence and clarity; (4)~live retrieval capability fundamentally gates answer quality, separating site-specific reporting from generic format explanations; and (5)~discovery manifests, consolidated corpora, structured feeds, and crawler policies fulfill distinct, complementary roles. We conclude with an enterprise blueprint combining single-source generation, parity gating, semantic HTML hygiene, and verifiable agent instructions.
+        \noindent\textbf{\color{darkblue}Abstract---}As commercial large language models (LLMs) and autonomous agents increasingly mediate how users discover and synthesize technical documentation, traditional human-first websites impose a severe \emph{agent tax}: models must parse hundreds of kilobytes of layout HTML, CSS, and client-side scripts to extract a handful of domain facts. This white paper examines the architecture and empirical performance of web-native machine discovery surfaces deployed on a live technical research site (\cpath{www.bitsmasher.net}), including \code{/.well-known/agent.json} ($2{,}201\,\text{B}$), \code{/llms.txt} ($6{,}589\,\text{B}$), \code{/llms-full.txt} ($663\,\text{B}$), \code{/research/index.json} (JSON Feed~v1.1), \code{/research/skills/agent-discovery/SKILL.md} ($1{,}707\,\text{B}$), and \code{/robots.txt} ($406\,\text{B}$). Drawing on a Fall~2026 empirical evaluation comparing three commercial AI platforms---Duck~AI, ChatGPT, and Gemini---across four live discovery files ($24$ standardized prompts), we analyze how retrieval capability, format semantics, and epistemic calibration interact in practice. Our results establish five operational takeaways: (1)~identical prompts yield sharply divergent depth across platforms; (2)~technical verbosity does not guarantee verified accuracy, with Gemini offering the richest architectural framing while occasionally extrapolating beyond verified file contents and Duck~AI remaining most cautious about unverified claims; (3)~ChatGPT delivered the strongest balance of verified site-specific evidence and clarity; (4)~live retrieval capability fundamentally gates answer quality, separating site-specific reporting from generic format explanations; and (5)~discovery manifests, consolidated corpora, structured feeds, and crawler policies fulfill distinct, complementary roles. We conclude with an enterprise blueprint combining single-source generation, parity gating, semantic HTML hygiene, and verifiable agent instructions.
         \par\vspace{4pt}
         \noindent\textbf{\color{darkblue}Keywords:} Agent-Readable Web, Machine-Readable Web, \texttt{llms.txt}, Agent Discovery, JSON Feed, \texttt{robots.txt}, \texttt{SKILL.md}, LLM Evaluation, Semiotic Efficiency.
     \end{quote}
@@ -35,7 +35,7 @@
 %%% SECTION 1 %%%
 \section{Executive Summary \& Motivation}
 
-Enterprise web properties were architected for human visual consumption: responsive grids, navigation chrome, embedded analytics, and JavaScript bundles routinely produce $400\,\text{KB}+$ DOM trees to deliver a few paragraphs of substantive prose. When an autonomous agent or commercial LLM interface visits such pages, $80\%$ or more of its context budget can be wasted parsing presentation boilerplate rather than domain facts. We refer to this overhead as the \emph{agent tax}.
+Enterprise web properties were architected for human visual consumption: responsive grids, navigation chrome, embedded analytics, and JavaScript bundles routinely wrap a few paragraphs of substantive prose inside hundreds of kilobytes of DOM markup. In our repository dogfooding benchmark (Table~\ref{tab:dogfood}), raw GitHub HTML reached $266{,}086$ characters and consumed $6{,}878$ prompt tokens even after truncation---compared to $1{,}685$ prompt tokens using structured manifests ($75.5\%$ fewer tokens). We refer to this presentation-parsing overhead as the \emph{agent tax}.
 
 The broader theoretical motivation for this work draws on \emph{pasigraphy} and \emph{semiotic efficiency}---the design of compact, unambiguous symbolic representations that transmit structured intent between humans and machines with lower friction than prose-embedded HTML. Rather than replacing human-facing web pages, a machine-readable web publishes lightweight, deterministic discovery surfaces alongside standard HTML so agents can orient themselves, locate authoritative feeds, and retrieve verifiable procedures in a single step.
 
@@ -135,7 +135,7 @@ Rather than relying on a single file format, Bitsmasher publishes a layered disc
 ]
     % Middle column: Discovery surfaces stacked cleanly with explicit gaps
     \node[box, text width=4.6cm] (agentjson) {\textbf{\texttt{/.well-known/agent.json}}\\Capabilities \& Mesh ($2{,}201\,\text{B}$)};
-    \node[box, below=0.28cm of agentjson, text width=4.6cm] (llmstxt) {\textbf{\texttt{/llms.txt} \& \texttt{/llms-full.txt}}\\Orientation ($6.4\,\text{KB}$) \& Full Corpus};
+    \node[box, below=0.28cm of agentjson, text width=4.6cm] (llmstxt) {\textbf{\texttt{/llms.txt} \& \texttt{/llms-full.txt}}\\Orientation ($6.6\,\text{KB}$) \& Corpus};
     \node[box, below=0.28cm of llmstxt, text width=4.6cm] (indexjson) {\textbf{\texttt{/research/index.json} \& \texttt{SKILL.md}}\\JSON Feed~v1.1 \& Runbooks ($1.7\,\text{KB}$)};
     \node[htmlbox, below=0.28cm of indexjson, text width=4.6cm] (robotshtml) {\textbf{\texttt{/robots.txt} \& Semantic HTML}\\Crawler Policy \& Human Surface};
 
@@ -177,11 +177,11 @@ Rather than relying on a single file format, Bitsmasher publishes a layered disc
 \toprule
 \textbf{Endpoint} & \textbf{Format / MIME} & \textbf{Size} & \textbf{Evaluated} & \textbf{Primary Role in Discovery Chain} \\
 \midrule
-{\scriptsize\nolinkurl{/.well-known/agent.json}} & JSON (\texttt{\scriptsize application/json}) & $2{,}201\,\text{B}$ & Landscape & Universal agent capability manifest (Nostr, MCP, feeds) \\
-{\scriptsize\nolinkurl{/llms.txt}} & Markdown (\texttt{\scriptsize text/plain}) & $6{,}394\,\text{B}$ & Empirical & Curated site catalog across research, lab, training, courses \\
-{\scriptsize\nolinkurl{/llms-full.txt}} & Plaintext / Markdown & Full corpus & Empirical & Consolidated full-text corpus built from research blog posts \\
+{\scriptsize\nolinkurl{/.well-known/agent.json}} & JSON (\texttt{\scriptsize feed+json}) & $2{,}201\,\text{B}$ & Landscape & Universal agent capability manifest (Nostr, MCP, feeds) \\
+{\scriptsize\nolinkurl{/llms.txt}} & Markdown (\texttt{\scriptsize text/plain}) & $6{,}589\,\text{B}$ & Empirical & Curated site catalog across research, lab, training, courses \\
+{\scriptsize\nolinkurl{/llms-full.txt}} & Plaintext / Markdown & $663\,\text{B}$ & Empirical & Consolidated plaintext sample (2 Aug~2026 research updates) \\
 {\scriptsize\nolinkurl{/research/index.json}} & JSON Feed~v1.1 (\texttt{\scriptsize feed+json}) & Dynamic & Empirical & Structured research index with titles, URLs, tags, summaries \\
-{\scriptsize\nolinkurl{/robots.txt}} & RFC~9309 (\texttt{\scriptsize text/plain}) & $356\,\text{B}$ & Empirical & Crawler allow/disallow directives and \texttt{\scriptsize sitemap.xml} pointer \\
+{\scriptsize\nolinkurl{/robots.txt}} & RFC~9309 (\texttt{\scriptsize text/plain}) & $406\,\text{B}$ & Empirical & Crawler allow/disallow directives and \texttt{\scriptsize sitemap.xml} pointer \\
 {\scriptsize\nolinkurl{/research/skills/agent-discovery/SKILL.md}} & Markdown (\texttt{\scriptsize text/markdown}) & $1{,}707\,\text{B}$ & Landscape & Agent runbook defining DOM standards, headers, and audit suite \\
 \bottomrule
 \end{tabularx}
@@ -191,7 +191,7 @@ Rather than relying on a single file format, Bitsmasher publishes a layered disc
 
 Machine readability degrades rapidly when secondary feeds drift out of sync with published HTML. Bitsmasher enforces two operational invariants:
 \begin{enumerate}
-    \item \textbf{The Parity Gate:} Build validation scripts (\cpath{build-llms-full.py} and \cpath{validate_machine_files.py}) assert strict synchronization across published layers:
+    \item \textbf{The Parity Gate:} In the \cpath{bitsmasher.net} site deployment repository (external to this research archive, which uses \cpath{\_tools/links.py} and \cpath{\_tools/index.py}), build validation scripts (\cpath{build-llms-full.py} and \cpath{validate\_machine\_files.py}) assert strict synchronization across published layers:
     \[
         \text{Disk Files} \equiv \texttt{index.json} \equiv \text{DOM Cards} \equiv \text{RSS Feed}.
     \]
