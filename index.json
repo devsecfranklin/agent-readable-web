@@ -14,7 +14,7 @@
       "url": "mailto:nathan.wintroub@ucdenver.edu"
     }
   ],
-  "totalItems": 17,
+  "totalItems": 18,
   "lastUpdated": "2026-12-03T00:00:00Z",
   "items": [
     {
@@ -303,6 +303,25 @@
         "trace",
         "benchmark",
         "self-test"
+      ]
+    },
+    {
+      "id": "site-assessment-skill",
+      "url": "skills/site-assessment/SKILL.md",
+      "title": "Website Assessment & Agent-Readability Synthesis (SKILL.md)",
+      "date_published": "2026-12-14T00:00:00Z",
+      "summary": "Reusable 4-phase skill and CLI scanner (_tools/assess_site.py) for auditing any website's UX funnel, discovery endpoints, JSON-LD, and edge headers.",
+      "keywords": [
+        "site-assessment",
+        "skill-md",
+        "llms-txt",
+        "json-ld",
+        "edge-headers"
+      ],
+      "tags": [
+        "skill",
+        "assessment",
+        "tooling"
       ]
     }
   ]
